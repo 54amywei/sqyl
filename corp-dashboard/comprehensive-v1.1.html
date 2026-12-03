@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no, email=no">
-<title>对公业务全景 · 综合排名</title>
+<title>对公驾驶舱 · 哈尔滨分行</title>
 <style>
   /* ═══════════════════════════════════════════════
      设计令牌与全局移动端基准（零外部依赖，离线秒开）
@@ -105,7 +105,7 @@
   }
 
   /* ═══════════════════════════════════════════════
-     顶部粘性金融导航栏（居中标题 + 4页签胶囊切换）
+     顶部粘性金融导航栏（居中标题 + 5页签胶囊切换）
      ═══════════════════════════════════════════════ */
   .topbar {
     position: sticky;
@@ -398,16 +398,20 @@
     position: relative;
     z-index: 1;
     width: 44px;
-    height: 38px;
-    border-radius: 11px;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(255, 224, 130, 0.28), rgba(130, 10, 20, 0.35));
+    border: 1px solid rgba(255, 224, 138, 0.48);
+    box-shadow: inset 0 1px 1px rgba(255, 244, 200, 0.45);
     display: grid;
     place-items: center;
-    font-size: 11px;
-    font-weight: 800;
     color: #ffeaad;
     flex-shrink: 0;
+  }
+  .kr-ico-badge svg {
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(0 1.5px 2px rgba(95, 8, 16, 0.4));
   }
 
   .kr-banner-txt {
@@ -1019,7 +1023,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 6px 8px;
     margin-bottom: 10px;
   }
 
@@ -1028,9 +1033,15 @@
     font-size: 13.5px;
     font-weight: 700;
     color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.35;
+  }
+
+  #chartSection .chart-hd h3 {
+    flex: 1 1 100%;
+  }
+
+  #chartSection .chart-legend {
+    margin-left: auto;
   }
 
   .chart-legend {
@@ -1605,7 +1616,7 @@
   }
 
   /* ═══════════════════════════════════════════════
-     开门红全屏战报（安全区适配 + 首列冻结表格）
+     开门红全屏战报（2026丙午马年 · 万马奔腾 · 赛马争先）
      ═══════════════════════════════════════════════ */
   .kr-modal {
     position: fixed;
@@ -1615,7 +1626,7 @@
     transform: translate(-50%, 100%);
     width: 100%;
     max-width: 430px;
-    background: #b9212c;
+    background: #fff7f3;
     display: flex;
     flex-direction: column;
     transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1634,40 +1645,126 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: calc(var(--safe-top) + 6px) 12px 8px;
+    padding: calc(var(--safe-top) + 6px) 12px 6px;
     color: #ffffff;
-    background: linear-gradient(135deg, #163992, #2e64dc);
+    background: linear-gradient(135deg, #0f2b75 0%, #1d49b8 60%, #2e64dc 100%);
   }
 
   .kr-close-btn {
-    width: 44px;
-    height: 44px;
-    margin-left: -6px;
+    width: 40px;
+    height: 40px;
+    margin-left: -4px;
     display: grid;
     place-items: center;
     font-size: 24px;
     color: #ffffff;
   }
 
+  .kr-filter-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 12px 10px;
+    background: linear-gradient(135deg, #102e7d 0%, #2150c2 100%);
+    color: #ffffff;
+  }
+
+  .kr-branch-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 30px;
+    max-width: 48%;
+    padding: 0 24px 0 10px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .kr-branch-wrap::after {
+    content: "▾";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .kr-branch-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .kr-branch-select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .kr-date-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: rgba(235, 243, 255, 0.88);
+    flex-shrink: 0;
+  }
+
+  .kr-date-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 30px;
+    padding: 0 9px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1d44a8;
+    font-size: 12px;
+    font-weight: 700;
+    overflow: hidden;
+  }
+
+  .kr-date-pill svg {
+    width: 13px;
+    height: 13px;
+    color: #384566;
+    flex-shrink: 0;
+  }
+
   .kr-tabs {
     flex: 0 0 auto;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    background: #9a1722;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background: #9e1522;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   .kr-tab {
-    min-height: 42px;
+    min-height: 40px;
     font-size: 12.5px;
-    color: rgba(255, 232, 234, 0.78);
+    color: rgba(255, 232, 234, 0.8);
     position: relative;
   }
 
   .kr-tab.on {
     color: #ffffff;
     font-weight: 700;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.12);
   }
 
   .kr-tab.on::after {
@@ -1687,59 +1784,187 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    padding: 6px 10px calc(var(--safe-bottom) + 28px);
+    padding: 10px 10px calc(var(--safe-bottom) + 28px);
+  }
+
+  .kr-body.is-kpi-view {
+    background: linear-gradient(180deg, #fff5f0 0%, #fffaf7 45%, #fff6f2 100%);
+  }
+
+  .kr-body.is-table-view {
     background:
-      radial-gradient(circle at 92% 4%, rgba(255, 200, 155, 0.26) 0 18px, transparent 19px),
-      radial-gradient(circle at 8% 24%, rgba(255, 190, 150, 0.16) 0 24px, transparent 25px),
-      linear-gradient(180deg, #c62833 0%, #ab1c26 100%);
+      radial-gradient(circle at 92% 4%, rgba(255, 210, 145, 0.26) 0 18px, transparent 19px),
+      radial-gradient(circle at 8% 24%, rgba(255, 195, 135, 0.16) 0 24px, transparent 25px),
+      linear-gradient(180deg, #c62833 0%, #a51822 100%);
   }
 
-  .kr-kpi-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 4px 2px;
+  /* 2026丙午马年 · 万马奔腾 红金主视觉头图 */
+  .kr-hero-banner {
+    position: relative;
+    border-radius: 16px;
+    padding: 14px 14px 13px;
+    margin-bottom: 11px;
     color: #ffffff;
-  }
-  .kr-kpi-top b { font-size: 15px; }
-  .kr-kpi-top span {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: #ffd76a;
-    background: rgba(0, 0, 0, 0.2);
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
-
-  .kr-kpi-sub {
-    font-size: 11px;
-    color: rgba(255, 232, 234, 0.9);
-    margin: 5px 4px 10px;
-  }
-
-  .kr-prog {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 4px 12px;
-    font-size: 10.5px;
-    color: #ffe8ea;
-  }
-
-  .kr-prog-track {
-    flex: 1;
-    height: 6px;
-    border-radius: 99px;
-    background: rgba(255, 255, 255, 0.22);
+    background: linear-gradient(128deg, #7f0913 0%, #be1926 48%, #e24432 86%, #f0643b 100%);
+    box-shadow: 0 10px 24px rgba(169, 21, 34, 0.26), inset 0 1px 1px rgba(255, 236, 179, 0.45);
+    border: 1px solid rgba(255, 212, 112, 0.45);
     overflow: hidden;
   }
 
-  .kr-prog-track i {
-    display: block;
-    width: 100%;
-    height: 100%;
+  .kr-hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 82% 28%, rgba(255, 226, 130, 0.38) 0%, transparent 48%),
+      radial-gradient(circle at 14% 92%, rgba(255, 200, 110, 0.22) 0%, transparent 46%),
+      repeating-radial-gradient(circle at 90% 58%, rgba(255, 230, 160, 0.14) 0 1.5px, transparent 1.5px 12px);
+    pointer-events: none;
+  }
+
+  .kr-hero-art {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    width: 176px;
+    height: 98px;
+    pointer-events: none;
+    opacity: 0.92;
+  }
+
+  .kr-hero-banner.collapsed {
+    padding: 9px 12px;
+  }
+
+  .kr-hero-banner.collapsed .kr-hero-art {
+    width: 96px;
+    height: 44px;
+    opacity: 0.55;
+  }
+
+  .kr-hero-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .kr-hero-banner.collapsed .kr-hero-row {
+    align-items: center;
+  }
+
+  .kr-hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 215, 106, 0.28), rgba(255, 180, 60, 0.18));
+    border: 1px solid rgba(255, 224, 130, 0.55);
+    color: #fff0b8;
+    margin-bottom: 5px;
+  }
+
+  .kr-hero-title {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.22;
+    background: linear-gradient(180deg, #fff8dc 0%, #ffd86b 65%, #f5b324 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 4px rgba(96, 6, 12, 0.45));
+  }
+
+  .kr-hero-banner.collapsed .kr-hero-title {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .kr-hero-sub {
+    font-size: 11px;
+    color: rgba(255, 240, 232, 0.94);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .kr-hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .kr-hero-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1.5px 7px;
+    border-radius: 5px;
+    background: rgba(115, 8, 18, 0.42);
+    border: 1px solid rgba(255, 218, 120, 0.35);
+    color: #ffe8a3;
+  }
+
+  .kr-hero-toggle {
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(88, 6, 14, 0.34);
+    border: 1px solid rgba(255, 232, 175, 0.42);
+    color: #ffeaad;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  .kr-hero-toggle:active { background: rgba(88, 6, 14, 0.52); }
+
+  /* 浅色清爽看板指标区 */
+  .kr-board-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 2px 2px 9px;
+  }
+
+  .kr-board-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #1c2640;
+  }
+
+  .kr-board-title::before {
+    content: "";
+    width: 3.5px;
+    height: 14px;
     border-radius: 99px;
-    background: linear-gradient(90deg, #ffd76a, #ffb648);
+    background: linear-gradient(180deg, #e84b3c, #a81522);
+    display: inline-block;
+  }
+
+  .kr-scope-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    background: #ffece8;
+    color: #b81d2a;
+    border: 1px solid #f8cfc7;
+  }
+
+  .kr-board-unit {
+    font-size: 11px;
+    color: #7c87a0;
+    white-space: nowrap;
   }
 
   .kr-kpi-grid {
@@ -1750,80 +1975,280 @@
 
   .kr-kpi-card {
     position: relative;
-    border-radius: 12px;
-    padding: 11px 10px 10px;
-    background: linear-gradient(150deg, rgba(255, 232, 160, 0.22), rgba(255, 255, 255, 0.09));
-    border: 1px solid rgba(255, 215, 106, 0.56);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    text-align: center;
+    border-radius: 13px;
+    padding: 9px 9px 10px;
+    background: #ffffff;
+    border: 1px solid #f4dcd6;
+    box-shadow: 0 3px 10px rgba(176, 36, 46, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
     overflow: hidden;
   }
 
-  .kr-kpi-card .no {
+  .kr-kpi-card::after {
+    content: "";
     position: absolute;
-    right: 9px;
-    top: 7px;
-    font-size: 18px;
-    font-weight: 800;
-    color: rgba(255, 255, 255, 0.2);
-    line-height: 1;
+    top: 0;
+    left: 16%;
+    right: 16%;
+    height: 2px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, transparent, #f3a683, transparent);
+    opacity: 0.7;
   }
 
-  .kr-kpi-card .nm {
-    color: #ffffff;
-    font-size: 11.5px;
-    font-weight: 600;
-    line-height: 1.35;
-    padding-right: 22px;
-    min-height: 31px;
+  .kr-kpi-card:active {
+    transform: scale(0.975);
+    box-shadow: 0 2px 6px rgba(176, 36, 46, 0.12);
   }
 
-  .kr-kpi-card .val-row {
+  .kr-kpi-pill {
     display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 6px;
-  }
-
-  .kr-kpi-card .pub-tag {
-    font-size: 9px;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 3px 6px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #fff1eb 0%, #ffe2d8 100%);
+    color: #8c2318;
+    font-size: 11px;
     font-weight: 700;
-    padding: 1.5px 6px;
-    border-radius: 999px;
-    background: #ffd76a;
-    color: #7a2b00;
+    line-height: 1.25;
   }
 
-  .kr-kpi-card .num {
-    color: #ffffff;
-    font-size: clamp(17px, 5vw, 20px);
+  .kr-kpi-num {
+    color: #cf2334;
+    font-size: clamp(19px, 5.4vw, 22px);
     font-weight: 800;
-    line-height: 1;
+    letter-spacing: -0.4px;
+    line-height: 1.15;
+    margin: 9px 0 8px;
+    white-space: nowrap;
   }
 
-  .kr-kpi-card .num em {
+  .kr-kpi-num em {
     font-style: normal;
-    font-size: 10px;
-    font-weight: 500;
+    font-size: 10.5px;
+    font-weight: 600;
     margin-left: 2px;
-    opacity: 0.86;
+    color: #b4535c;
   }
 
-  .kr-kpi-card .ft {
-    font-size: 10px;
-    color: #ffedb8;
-    margin-top: 6px;
+  .kr-kpi-deltas {
+    display: grid;
+    gap: 4px;
+    padding-top: 7px;
+    border-top: 1px dashed #f2dfd9;
+  }
+
+  .kr-delta-row {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px;
+    font-size: clamp(9.5px, 2.55vw, 10.5px);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .kr-delta-lb {
+    color: #7e89a2;
+    text-align: left;
+  }
+
+  .kr-delta-abs {
+    text-align: right;
+    font-weight: 700;
+    padding-right: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .kr-delta-pct {
+    text-align: right;
+    font-weight: 700;
+    min-width: 38px;
+  }
+
+  /* 万马奔腾 · 机构赛马争先榜卡片 */
+  .kr-race-card {
+    margin-top: 11px;
+    background: #ffffff;
+    border: 1px solid #f3d5ce;
+    border-radius: 15px;
+    padding: 12px 11px 11px;
+    box-shadow: 0 4px 14px rgba(176, 36, 46, 0.07);
+  }
+
+  .kr-race-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .kr-race-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #8f1420;
+  }
+
+  .kr-race-more {
+    font-size: 11px;
+    font-weight: 600;
+    color: #cf2334;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff1f0;
+  }
+
+  .kr-race-chips {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 9px;
+  }
+  .kr-race-chips::-webkit-scrollbar { display: none; }
+
+  .kr-race-chip {
+    flex: 0 0 auto;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    background: #fff7f5;
+    border: 1px solid #f3dad4;
+    color: #7d4a48;
+  }
+
+  .kr-race-chip.on {
+    background: linear-gradient(90deg, #c81e2e, #e54938);
+    border-color: #c81e2e;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .kr-race-list {
+    display: grid;
+    gap: 7px;
+  }
+
+  .kr-race-item {
+    display: grid;
+    grid-template-columns: 24px 82px minmax(0, 1fr) 50px;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 8px;
+    border-radius: 10px;
+    background: #fff9f7;
+    border: 1px solid #f7e4df;
+    text-align: left;
+    transition: transform 0.14s ease, background 0.14s ease;
+  }
+
+  .kr-race-item:active {
+    transform: scale(0.985);
+    background: #fff0ec;
+  }
+
+  .kr-race-item.is-active {
+    background: #fff1eb;
+    border-color: #e89b8e;
+  }
+
+  .kr-race-rank {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .kr-race-rank.r1 { background: linear-gradient(135deg, #ffe27a, #f2b426); color: #704400; }
+  .kr-race-rank.r2 { background: linear-gradient(135deg, #e5ecf7, #b9c7df); color: #41506b; }
+  .kr-race-rank.r3 { background: linear-gradient(135deg, #f6cfa8, #d99359); color: #6b350c; }
+
+  .kr-race-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #232d48;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
+  .kr-race-track {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background: #f5e2dd;
+    overflow: visible;
+  }
+
+  .kr-race-fill {
+    position: relative;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f59e0b 0%, #e54938 65%, #b91624 100%);
+  }
+
+  .kr-race-horse {
+    position: absolute;
+    right: -7px;
+    top: 50%;
+    transform: translateY(-54%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid #cf2334;
+    display: grid;
+    place-items: center;
+    color: #cf2334;
+    box-shadow: 0 1px 4px rgba(169, 21, 34, 0.25);
+  }
+
+  .kr-race-val {
+    text-align: right;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #cf2334;
+    white-space: nowrap;
+  }
+
+  /* 战报表页顶部马年争先条 */
+  .kr-table-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    margin-bottom: 4px;
+    border-radius: 9px;
+    background: linear-gradient(90deg, rgba(125, 16, 25, 0.72), rgba(255, 215, 106, 0.18), rgba(125, 16, 25, 0.72));
+    border: 1px solid rgba(255, 215, 106, 0.35);
+    color: #ffeaad;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
   .kr-title {
     text-align: center;
     color: #ffffff;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 800;
-    letter-spacing: 1.5px;
-    padding: 12px 0 8px;
+    letter-spacing: 1.2px;
+    padding: 6px 0 6px;
   }
 
   .kr-meta {
@@ -1891,6 +2316,44 @@
   .kr-table th:first-child { z-index: 4; background: #7d1019; }
   .kr-table td:first-child { z-index: 2; background: #aa1e28; }
 
+  .kr-tbl-rank {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+    border-radius: 5px;
+    font-size: 9.5px;
+    font-weight: 800;
+    vertical-align: 1px;
+  }
+  .kr-tbl-rank.r1 { background: #ffd85e; color: #704400; }
+  .kr-tbl-rank.r2 { background: #e5ecf7; color: #364560; }
+  .kr-tbl-rank.r3 { background: #f6cfa8; color: #6b350c; }
+
+  .kr-table tbody tr.kr-row-selected td {
+    background: #d93829;
+  }
+
+  .kr-table tbody tr.kr-row-selected td:first-child {
+    background: #c4281b;
+    color: #ffe484;
+    box-shadow: inset 3px 0 0 #ffd76a, 4px 0 10px -3px rgba(60, 0, 5, 0.48);
+  }
+
+  .kr-table tfoot tr.kr-total-row td {
+    background: #7d1019;
+    color: #ffe484;
+    font-weight: 800;
+    border-top: 1.5px solid rgba(255, 215, 106, 0.55);
+    border-bottom: 0;
+  }
+
+  .kr-table tfoot tr.kr-total-row td:first-child {
+    background: #6c0c14;
+    color: #ffd76a;
+  }
+
   .yellow { background: #ffd85e !important; color: #752a00 !important; font-weight: 700 !important; }
   .green { background: #199b66 !important; color: #ffffff !important; font-weight: 700 !important; }
   .orange { background: #ff8c69 !important; color: #ffffff !important; font-weight: 700 !important; }
@@ -1901,6 +2364,15 @@
     line-height: 1.6;
     margin-top: 12px;
     padding: 0 4px;
+  }
+
+  .kr-note.is-light {
+    color: #7c87a0;
+    background: #ffffff;
+    border: 1px solid #f2e2dd;
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-top: 11px;
   }
 
   /* ── 轻提示 Toast ── */
@@ -1935,54 +2407,79 @@
     #demoRankRows .rank-mobile-card b { flex: none; font-size: 12px !important; }
   }
 
-  .rank-change-head,.rank-change-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,64px);align-items:center;gap:4px}
-  .rank-change-head{padding:0 8px 6px;color:#8994aa;font-size:9px;text-align:center}
+  #demoEntitySeg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rule-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#e8efff;color:var(--blue-700);font-size:11px;font-weight:600;border:1px solid #d5e2ff}
+  .rule-btn:active{transform:scale(.95);background:#dce7ff}
+  .comp-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:11px;padding:9px 8px;border-radius:12px;background:linear-gradient(135deg,#f4f7ff 0%,#ebf1ff 100%);border:1px solid #dfe7fa;text-align:center}
+  .comp-ov-item span{display:block;font-size:10px;color:var(--muted)}
+  .comp-ov-item strong{display:block;font-size:12.5px;font-weight:800;color:var(--blue-800);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .track-row{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
+  .track-row::-webkit-scrollbar{display:none}
+  .track-chip{flex:0 0 auto;min-height:30px;padding:0 10px;border-radius:8px;font-size:11px;font-weight:500;background:#f4f7ff;border:1px solid #e1e8f8;color:#55658b;transition:all .15s ease}
+  .track-chip.on{background:#1e4bb8;border-color:#1e4bb8;color:#fff;font-weight:600}
+  .rank-name-col{display:flex;flex-direction:column;min-width:0;gap:1px}
+  .rank-sub-dept{font-size:9.5px;color:#7a87a6;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rank-change-head,.rank-change-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,58px);align-items:center;gap:4px}
+  .rank-change-head{padding:2px 6px 6px;color:#8994aa;font-size:10px;font-weight:500;text-align:center}
   .rank-change-head span:first-child{text-align:left}
-  .rank-change-row{padding:9px 8px;border-top:1px solid #edf0f6}
+  .rank-change-row{padding:9px 6px;border-top:1px solid #edf0f6;cursor:pointer;border-radius:8px;transition:background .14s ease}
+  .rank-change-row:active{background:#f2f6ff}
   .rank-ident{display:flex;align-items:center;gap:7px;min-width:0}
-  .rank-ident strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
-  .rank-score{padding:4px 0 4px 4px;color:var(--blue-800);font-size:12px;font-weight:800;white-space:nowrap}
+  .rank-ident strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;line-height:1.25;color:#182442}
+  .rank-score{margin-left:auto;padding:3px 2px 3px 4px;color:var(--blue-800);font-size:12.5px;font-weight:800;white-space:nowrap;flex-shrink:0}
   .rank-score::after{content:' ›';font-size:14px;color:#8493b2}
-  .rank-move{display:inline-flex;justify-content:center;align-items:center;gap:2px;border-radius:7px;padding:5px 2px;font-size:9px;font-weight:700;white-space:nowrap;background:#f1f4f9;color:#8b96ab}
-  .rank-move.up{background:#e9f8f1;color:#078354!important}
-  .rank-move.down{background:#fff0ef;color:#d44740!important}
+  .rank-move{display:inline-flex;justify-content:center;align-items:center;gap:1px;border-radius:7px;padding:5px 2px;font-size:10px;font-weight:700;white-space:nowrap;background:#f1f4f9;color:#8b96ab;font-variant-numeric:tabular-nums}
+  .rank-move.up{background:#fff0f0;color:var(--up)!important}
+  .rank-move.down{background:#e8f8f1;color:var(--down)!important}
   .rank-move.flat{background:#f1f4f9;color:#8b96ab}
   .metric-detail-backdrop{position:fixed;inset:0;z-index:70;background:rgba(12,25,54,.44);backdrop-filter:blur(2px)}
-  .metric-detail{position:fixed;z-index:71;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:430px;max-height:82dvh;border-radius:22px 22px 0 0;background:#f4f7fc;box-shadow:0 -12px 36px rgba(12,25,54,.20);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.22,1,.36,1);visibility:hidden}
+  .metric-detail{position:fixed;z-index:71;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:430px;max-height:84dvh;border-radius:22px 22px 0 0;background:#f4f7fc;box-shadow:0 -12px 36px rgba(12,25,54,.20);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.22,1,.36,1);visibility:hidden}
   .metric-detail.show{transform:translate(-50%,0);visibility:visible}
+  .metric-detail.dragging{transition:none!important}
   .metric-detail-backdrop.show{display:block!important}
-  .metric-detail-grab{width:38px;height:4px;border-radius:4px;background:#cbd3e2;margin:9px auto 2px;flex:none}
-  .metric-detail-head{display:flex;align-items:center;justify-content:space-between;padding:11px 17px 12px;background:#fff;border-bottom:1px solid #e8edf5}
+  .metric-detail-drag{flex:none;background:#fff;border-radius:22px 22px 0 0;cursor:grab;touch-action:none}
+  .metric-detail-grab{width:38px;height:4px;border-radius:4px;background:#cbd3e2;margin:9px auto 2px}
+  .metric-detail-head{display:flex;align-items:center;justify-content:space-between;padding:9px 17px 12px;background:#fff;border-bottom:1px solid #e8edf5}
   .metric-detail-head h3{font-size:16px;margin:0;color:#172440}
   .metric-detail-head p{font-size:11px;margin:3px 0 0;color:#8290aa}
   .metric-detail-head button{width:34px;height:34px;border-radius:50%;background:#f0f3f9;color:#53617d;font-size:22px}
-  .metric-detail-body{overflow:auto;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 18px)}
+  .metric-detail-body{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 20px)}
+  .points-breakdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 12px}
+  .pb-card{background:#fff;border:1px solid #e1e8f7;border-radius:10px;padding:8px 4px;text-align:center}
+  .pb-card span{display:block;font-size:10px;color:var(--muted)}
+  .pb-card strong{display:block;font-size:13px;font-weight:800;color:var(--blue-800);margin-top:2px;font-variant-numeric:tabular-nums}
   .metric-detail-group{margin:8px 0 12px}
-  .metric-detail-group h4{margin:0 2px 6px;color:#31549b;font-size:11px}
+  .metric-detail-group h4{margin:0 2px 6px;color:#31549b;font-size:12px;display:flex;justify-content:space-between;align-items:center}
   .metric-detail-item{background:#fff;border:1px solid #e6ebf4;border-radius:11px;padding:10px 11px;margin:6px 0;box-shadow:0 2px 7px rgba(20,50,126,.04)}
-  .metric-detail-item b{display:block;font-size:11px;margin-bottom:7px;color:#293956}
-  .metric-detail-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-  .metric-detail-values span{display:block;font-size:8px;color:#8490a8}
-  .metric-detail-values strong{display:block;margin-top:2px;font-size:10px;color:#253b68;white-space:nowrap}
-  @media(max-width:519px){.rank-change-head,.rank-change-row{grid-template-columns:minmax(0,1fr) repeat(3,minmax(48px,58px));gap:3px}.rank-ident strong{font-size:10px}.rank-score{font-size:11px}.metric-detail{max-width:100%}}
+  .metric-detail-item b{display:block;font-size:12px;margin-bottom:4px;color:#293956}
+  .metric-caliber{font-size:10px;color:#7c89a6;margin-bottom:7px;line-height:1.35}
+  .metric-detail-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:6px;border-top:1px dashed #edf1f8}
+  .metric-detail-values span{display:block;font-size:10px;color:#8490a8}
+  .metric-detail-values strong{display:block;margin-top:2px;font-size:11.5px;color:#253b68;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rule-card{background:#fff;border:1px solid #e6ebf4;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 2px 7px rgba(20,50,126,.04)}
+  .rule-card h4{margin:0 0 6px;font-size:13px;color:var(--blue-800);display:flex;align-items:center;gap:6px}
+  .rule-card p,.rule-card li{margin:4px 0;font-size:11.5px;color:#425070;line-height:1.55}
+  .rule-card ul{margin:4px 0 0;padding-left:16px}
+  @media(max-width:519px){.rank-change-head,.rank-change-row{grid-template-columns:minmax(0,1fr) repeat(3,minmax(50px,58px));gap:3px}.rank-ident strong{font-size:12px}.rank-score{font-size:12px}.metric-detail{max-width:100%}}
 
 </style>
 </head>
 <body>
 <div class="app-shell">
-  <!-- 顶部粘性金融导航栏（居中标题 + 4页签胶囊切换） -->
+  <!-- 顶部粘性金融导航栏（居中标题 + 5页签胶囊切换） -->
   <header class="topbar">
     <div class="top-row">
       <div class="brand">
-        <h1>对公业务全景</h1>
+        <h1>对公驾驶舱</h1>
         <span class="brand-tag">哈尔滨分行</span>
       </div>
     </div>
     <nav class="top-tabs" id="topTabs" aria-label="主业务导航">
-      <button type="button" class="top-tab on" data-tab="comprehensive">综合</button>
-      <button type="button" class="top-tab" data-tab="deposit">存款</button>
+      <button type="button" class="top-tab on" data-tab="deposit">存款</button>
       <button type="button" class="top-tab" data-tab="loan">贷款</button>
       <button type="button" class="top-tab" data-tab="customer">客户</button>
+      <button type="button" class="top-tab" data-tab="comprehensive">排名</button>
       <button type="button" class="top-tab" data-tab="other">报表</button>
     </nav>
   </header>
@@ -2007,34 +2504,81 @@
       </div>
     </div>
 
-    <section class="section" id="comprehensiveSection">
+    <section class="section hide" id="comprehensiveSection">
       <div class="section-hd">
-        <h2>排名</h2>
-        <span class="hint" id="rankPeriodHint">2026年11月</span>
+        <h2>月度考核排名</h2>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="hint" id="rankPeriodHint">2026年12月</span>
+          <button type="button" class="rule-btn" id="openRuleBtn">ⓘ 口径规则</button>
+        </div>
       </div>
       <div class="card-panel rank-panel">
+        <div class="comp-overview" id="compOverview"></div>
         <div class="seg" id="demoEntitySeg">
-          <button type="button" class="seg-btn on" data-entity="institution">机构</button>
+          <button type="button" class="seg-btn on" data-entity="institution">经营机构</button>
           <button type="button" class="seg-btn" data-entity="manager">客户经理</button>
         </div>
-        <div class="sort-row" id="demoMetricSeg" style="margin-top:10px"></div>
-        <div class="sort-row hide" id="demoPointsSeg" style="margin-top:8px">
-          <button type="button" class="sort-chip on" data-point="deposit">存款积分</button>
+        <div class="track-row" id="demoTrackSeg">
+          <button type="button" class="track-chip on" data-track="all">全部机构 (14)</button>
+          <button type="button" class="track-chip" data-track="corp_branch">对公支行 (4)</button>
+          <button type="button" class="track-chip" data-track="corp_dept">对公营销部 (4)</button>
+          <button type="button" class="track-chip" data-track="retail_other">零售及综合 (6)</button>
+        </div>
+        <div class="sort-row" id="demoMetricSeg" style="margin-top:9px"></div>
+        <div class="sort-row hide" id="demoPointsSeg" style="margin-top:4px">
+          <button type="button" class="sort-chip on" data-point="points">总积分</button>
+          <button type="button" class="sort-chip" data-point="deposit">存款积分</button>
           <button type="button" class="sort-chip" data-point="customer">客户开发</button>
           <button type="button" class="sort-chip" data-point="financing">融资积分</button>
           <button type="button" class="sort-chip" data-point="achievement">达标积分</button>
         </div>
-        <div id="demoRankSummary" style="margin:12px 0"></div>
-        <div class="rank-change-head"><span>名次变化</span><span>比上月</span><span>比上季</span><span>比上年</span></div>
+        <div id="demoRankSummary" style="margin:10px 0 8px"></div>
+        <div class="rank-change-head"><span id="demoRankColHead">机构 / 综合得分</span><span>比上月</span><span>比上季</span><span>比上年</span></div>
         <div id="demoRankRows"></div>
       </div>
     </section>
 
     <div class="metric-detail-backdrop hide" id="metricDetailBackdrop"></div>
     <section class="metric-detail" id="metricDetail" role="dialog" aria-modal="true" aria-labelledby="metricDetailTitle" aria-hidden="true">
-      <div class="metric-detail-grab"></div>
-      <header class="metric-detail-head"><div><h3 id="metricDetailTitle">机构 · 对公指标</h3><p id="metricDetailSubtitle">本月指标完成情况</p></div><button type="button" id="metricDetailClose" aria-label="关闭详情">×</button></header>
+      <div class="metric-detail-drag" id="metricDetailDrag">
+        <div class="metric-detail-grab"></div>
+        <header class="metric-detail-head"><div><h3 id="metricDetailTitle">机构 · 对公指标</h3><p id="metricDetailSubtitle">本月指标完成情况</p></div><button type="button" id="metricDetailClose" aria-label="关闭详情">×</button></header>
+      </div>
       <div class="metric-detail-body" id="metricDetailBody"></div>
+    </section>
+
+    <!-- 考核口径说明抽屉 -->
+    <div class="metric-detail-backdrop hide" id="ruleBackdrop"></div>
+    <section class="metric-detail" id="ruleSheet" role="dialog" aria-modal="true" aria-labelledby="ruleTitle" aria-hidden="true">
+      <div class="metric-detail-drag" id="ruleDrag">
+        <div class="metric-detail-grab"></div>
+        <header class="metric-detail-head"><div><h3 id="ruleTitle">对公考核与排名口径说明</h3><p>同步《公司金融条线一行三表》与《客户经理考核》规则</p></div><button type="button" id="ruleClose" aria-label="关闭规则">×</button></header>
+      </div>
+      <div class="metric-detail-body">
+        <div class="rule-card">
+          <h4>1. 经营机构排名口径（源自《公司金融条线一行三表》）</h4>
+          <ul>
+            <li><b>月度综合排名：</b>按<b>负债类 + 融资类 + 客户类</b>三大核心维度综合评分（百分制折算，分值越高排名越靠前）。</li>
+            <li><b>完成率排名：</b>围绕对公存款日均增量、公司用信净额、对公有效户净增等阶段指标计算计划达成率，同步监测双周进度与“周周达”目标差距。</li>
+            <li><b>分类赛道机制：</b>支持全行总榜与<b>对公支行、对公营销部、零售支行及营销部</b>三类赛道独立赛马。</li>
+          </ul>
+        </div>
+        <div class="rule-card">
+          <h4>2. 对公客户经理排名口径（源自《客户经理考核》）</h4>
+          <ul>
+            <li><b>业绩积分排名：</b>由<b>存款业绩积分 + 客户开发积分 + 融资业绩积分 + 达标积分</b>四部分累加形成总积分，支持切换查看总榜与各单项积分榜。</li>
+            <li><b>存款折算规则：</b>考核期末一般性/活期/定期及结构性存款日均，已按行内规则<b>剔除或折算融资客户存款、保证金类存款及机构客户存款</b>。</li>
+            <li><b>客户分层门槛：</b>区分当年新开发（非零日均）、基础客户（日均 ≥ 1万元）、对公有效户（日均 ≥ 10万元）及 3000万元以上重点客户。</li>
+            <li><b>综合完成率排名：</b>综合存款 KPI（一般性/活期日均增量）、客户 KPI（新开/基础/净增有效户）及融资 KPI（对公贷款余额增量）达成情况。</li>
+          </ul>
+        </div>
+        <div class="rule-card">
+          <h4>3. 排位变动说明</h4>
+          <ul>
+            <li><b>名次变化：</b>展示较上月、较上季末、较上年末的排名位次变化（<span class="up"><b>↑</b> 红色为名次上升</span>，<span class="down"><b>↓</b> 绿色为名次下降</span>）。</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- ═══════════════════════════════════════════
@@ -2110,15 +2654,20 @@
       </div>
     </section>
 
-    <!-- 开门红战报入口横幅（存款 / 贷款 / 客户页可见） -->
+    <!-- 开门红战报入口横幅（2026马年 · 万马奔腾主题） -->
     <div id="krEntryWrap">
       <button type="button" class="kr-banner" id="krEntry">
-        <span class="kr-ico-badge">开门红</span>
-        <span class="kr-banner-txt">
-          <b>对公开门红战报</b>
-          <span>8 项核心指标 · 四张战报一站查看</span>
+        <span class="kr-ico-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 23c2.5-3.5 5.2-5 8.5-5.3l2.2-4.2-2.8-1.5c1.5-2.6 4.2-4.4 7.3-4.6l2.8-2.2.8 2.8c1.6.9 2.7 2.4 3 4.3l-2.6 1.5-1.4-.6-1.8 3.6c1.8 1.6 3.1 3.8 3.6 6.2h-3.1c-.5-1.8-1.5-3.3-2.9-4.3l-2.3 4.3h-3.2l1.8-4.5c-2.3.3-4.3 1.6-6.2 4.5H5Z" fill="#ffeaad"/>
+            <path d="M3 14.5h5M2 18.5h4.5" stroke="#ffd86b" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
         </span>
-        <span class="hot-pill">HOT</span>
+        <span class="kr-banner-txt">
+          <b>2026 对公开门红战报</b>
+          <span>万马奔腾 · 策马争先 · 8 项核心指标直达</span>
+        </span>
+        <span class="hot-pill">争先</span>
         <span class="kr-arrow">›</span>
       </button>
     </div>
@@ -2185,13 +2734,12 @@
     <section class="section" id="rankSection">
       <div class="card-panel rank-panel">
         <div class="chart-hd" style="margin-bottom:10px">
-          <h3 id="rankTitle">支行排名 · 对公存款余额</h3>
+          <h3 id="rankTitle">机构排名 · 对公存款余额</h3>
           <span class="hint" id="rankUnit" style="font-size:11px;color:#707d9e">单位：亿元</span>
         </div>
 
         <div class="seg" id="seg">
-          <button type="button" class="seg-btn on" data-dim="branch">支行</button>
-          <button type="button" class="seg-btn" data-dim="unit">经营单位</button>
+          <button type="button" class="seg-btn on" data-dim="institution">机构</button>
           <button type="button" class="seg-btn" data-dim="backoffice">中后台</button>
           <button type="button" class="seg-btn" data-dim="manager">客户经理</button>
         </div>
@@ -2206,7 +2754,7 @@
           <thead>
             <tr>
               <th>排名</th>
-              <th id="dimLabel">支行</th>
+              <th id="dimLabel">机构</th>
               <th>余额</th><th>比上日</th><th>比上月</th><th>比上年</th><th>增幅（比上年）</th>
             </tr>
           </thead>
@@ -2230,7 +2778,7 @@
     <div class="sheet-grab"></div>
     <div class="sheet-hd">
       <div class="sheet-hd-txt">
-        <h3 id="sheetTitle">南岗支行</h3>
+        <h3 id="sheetTitle">营业部</h3>
         <p id="sheetSub">哈尔滨分行 · 对公存款余额</p>
       </div>
       <div class="sheet-acts">
@@ -2281,12 +2829,29 @@
   </div>
 </div>
 
-<!-- 开门红全屏战报（安全区适配 + 5子页签 + 首列冻结表格） -->
+<!-- 开门红全屏战报（机构/日期筛选 + 5子页签 + 首列冻结表格与合计行） -->
 <div class="kr-modal" id="kr" role="dialog" aria-modal="true" aria-label="开门红对公战报">
   <div class="kr-top">
     <button type="button" id="krClose" class="kr-close-btn" aria-label="关闭战报">×</button>
-    <span style="font-size:15px;font-weight:700;letter-spacing:.4px">开门红对公战报</span>
-    <span style="width:44px;text-align:right;opacity:.75;letter-spacing:2px;font-size:13px">···</span>
+    <span style="font-size:15px;font-weight:700;letter-spacing:.4px">对公开门红</span>
+    <span style="width:40px"></span>
+  </div>
+  <div class="kr-filter-bar">
+    <div class="kr-branch-wrap" role="button" aria-label="选择分支机构">
+      <span class="kr-branch-text" id="krBranchLabel">全行汇总</span>
+      <select id="krBranchSelect" class="kr-branch-select" aria-label="切换分支机构"></select>
+    </div>
+    <div class="kr-date-box">
+      <span>数据日期</span>
+      <div class="kr-date-pill" role="button" aria-label="选择战报日期">
+        <span class="tabular" id="krDateDisplay">2026-12-02</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4.5" width="18" height="16.5" rx="2.5"></rect>
+          <path d="M16 2.5v4M8 2.5v4M3 10h18"></path>
+        </svg>
+        <input type="date" id="krDatePicker" class="date-native" value="2026-12-02" aria-label="切换开门红数据日期">
+      </div>
+    </div>
   </div>
   <div class="kr-tabs" id="krTabs">
     <button type="button" class="kr-tab on" data-kr="kpi">核心指标</button>
@@ -2295,7 +2860,7 @@
     <button type="button" class="kr-tab" data-kr="asset">资产</button>
     <button type="button" class="kr-tab" data-kr="structure">结构</button>
   </div>
-  <div class="kr-body" id="krBody"></div>
+  <div class="kr-body is-kpi-view" id="krBody"></div>
 </div>
 
 <!-- 轻提示 Toast -->
@@ -2345,16 +2910,14 @@
   };
 
   const INSTITUTIONS = [
-    { n: '学府路支行', w: 0.105, completion: 0.82 }, { n: '兴江路支行', w: 0.118, completion: 0.91 },
-    { n: '零售营销一部', w: 0.116, completion: 0.76 }, { n: '哈西支行', w: 0.137, completion: 0.95 },
-    { n: '零售营销三部', w: 0.054, completion: 0.71 }, { n: '南通大街支行', w: 0.106, completion: 0.88 },
-    { n: '财私直营中心', w: 0.102, completion: 0.84 }, { n: '公司营销三部', w: 0.057, completion: 0.73 },
-    { n: '收单业务营销部', w: 0.064, completion: 0.79 }, { n: '公司营销一部', w: 0.061, completion: 0.92 },
-    { n: '公司营销二部', w: 0.052, completion: 0.81 }, { n: '营业务部', w: 0.047, completion: 0.68 },
-    { n: '公司营销七部', w: 0.041, completion: 0.87 }, { n: '自贸区支行', w: 0.040, completion: 0.98 }
+    { n: '营业部', w: 0.125, completion: 0.96 }, { n: '学府路支行', w: 0.110, completion: 0.92 },
+    { n: '兴江路支行', w: 0.105, completion: 0.91 }, { n: '哈西支行', w: 0.095, completion: 0.95 },
+    { n: '南通大街支行', w: 0.088, completion: 0.88 }, { n: '自贸区支行', w: 0.082, completion: 0.98 },
+    { n: '零售营销一部', w: 0.075, completion: 0.76 }, { n: '财私直营中心', w: 0.068, completion: 0.84 },
+    { n: '公司营销一部', w: 0.056, completion: 0.92 }, { n: '公司营销二部', w: 0.048, completion: 0.81 },
+    { n: '公司营销三部', w: 0.045, completion: 0.73 }, { n: '收单业务营销部', w: 0.040, completion: 0.79 },
+    { n: '公司营销七部', w: 0.035, completion: 0.87 }, { n: '零售营销三部', w: 0.028, completion: 0.71 }
   ];
-  const BRANCHES = INSTITUTIONS.filter((r) => r.n.includes('支行'));
-  const UNITS = INSTITUTIONS.filter((r) => !r.n.includes('支行'));
 
   const OFFICES = [
     { n: '公司金融部', w: 0.26 }, { n: '机构业务部', w: 0.22 }, { n: '普惠金融部', w: 0.19 },
@@ -2362,8 +2925,8 @@
   ];
 
   const MANAGERS = [
-    { n: '张伟', w: 0.18 }, { n: '李娜', w: 0.16 }, { n: '王强', w: 0.145 }, { n: '陈静', w: 0.13 },
-    { n: '刘洋', w: 0.12 }, { n: '赵敏', w: 0.10 }, { n: '孙浩', w: 0.09 }, { n: '周颖', w: 0.075 }
+    { n: '张晨', w: 0.18 }, { n: '李悦', w: 0.16 }, { n: '王凯', w: 0.145 }, { n: '刘敏', w: 0.13 },
+    { n: '赵宁', w: 0.12 }, { n: '孙浩', w: 0.10 }, { n: '周颖', w: 0.09 }, { n: '陈静', w: 0.075 }
   ];
 
   const BACK_OFFICES = [
@@ -2382,16 +2945,21 @@
 
   const KEYS = Object.keys(M);
   const state = {
-    tab: 'comprehensive',
+    tab: 'deposit',
     time: 'today',
     date: '2026-12-02',
     dateFactor: 1,
     metric: 'depositBal',
-    dim: 'branch',
+    dim: 'institution',
     sort: 'ytd',
     kr: 'kpi',
+    krBranch: 'all',
+    krDate: '2026-12-02',
+    krDateFactor: 1,
+    krBannerCollapsed: false,
+    krRaceDim: 'overall',
     realtime: 487.05,
-    rtTime: '11-26 16:27',
+    rtTime: '12-02 15:02',
     rtSeries: [484.1, 484.6, 485.2, 485.0, 485.8, 486.3, 486.1, 486.7, 486.4, 486.9, 486.7, 487.05],
     activeChartIdx: -1
   };
@@ -2479,7 +3047,7 @@
         <div class="rt-body">
           <div>
             <div class="rt-num tabular"><span id="rtVal">${state.realtime.toFixed(2)}</span><em>亿元</em></div>
-            <div class="rt-delta tabular">较昨日 <b style="color:#86efac" id="rtDelta">+${deltaY} 亿</b> · 今日新增 <b style="color:#fde68a" id="rtToday">+${deltaT}</b></div>
+            <div class="rt-delta tabular">较昨日 <b style="color:#86efac" id="rtDelta">+${deltaY} 亿</b> · 今日新增 <b style="color:#fde68a" id="rtToday">+${deltaT} 亿</b></div>
           </div>
           <div class="rt-spark-col">
             <div id="rtSparkWrap">${sparkSVG(state.rtSeries)}</div>
@@ -2532,7 +3100,7 @@
 
     $('totalCust').textContent = Math.round(12468 * state.dateFactor).toLocaleString('zh-CN');
     $('validRate').textContent = ((metricValue('validCust') / (12468 * state.dateFactor)) * 100).toFixed(1) + '%';
-    $('perCust').textContent = Math.round(metricValue('validCust') / 34);
+    $('perCust').textContent = Math.round(metricValue('validCust') / 21);
   }
 
   function selectMetric(k) {
@@ -2548,14 +3116,14 @@
   function nowTimeStr() {
     const d = new Date();
     const p = (n) => ('0' + n).slice(-2);
-    return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    const md = state.date ? state.date.slice(5) : `${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    return `${md} ${p(d.getHours())}:${p(d.getMinutes())}`;
   }
 
   function refreshRT(manual) {
     const icon = $('rtRefreshIcon');
-    if (manual) {
-      if (icon) icon.classList.add('spin-anim');
-      $('liveText').textContent = 'T-1 数据';
+    if (manual && icon) {
+      icon.classList.add('spin-anim');
     }
     setTimeout(() => {
       const jitter = (Math.random() - 0.43) * 0.24;
@@ -2566,14 +3134,13 @@
 
       if ($('rtVal')) $('rtVal').textContent = state.realtime.toFixed(2);
       if ($('rtDelta')) $('rtDelta').textContent = '+' + (state.realtime - 485.21).toFixed(2) + ' 亿';
-      if ($('rtToday')) $('rtToday').textContent = '+' + (3.26 + (state.realtime - 487.05)).toFixed(2);
+      if ($('rtToday')) $('rtToday').textContent = '+' + (3.26 + (state.realtime - 487.05)).toFixed(2) + ' 亿';
       if ($('rtTimeText')) $('rtTimeText').textContent = state.rtTime;
       if ($('rtSparkWrap')) $('rtSparkWrap').innerHTML = sparkSVG(state.rtSeries);
 
-      $('liveText').textContent = 'T-1 数据';
       if (icon) icon.classList.remove('spin-anim');
       if (manual) toast('实时对公存款数据已更新');
-    }, manual ? 580 : 0);
+    }, manual ? 520 : 0);
   }
 
   /* ═══════════════════════════════════════════════
@@ -2713,7 +3280,7 @@
         tt.innerHTML = `<div style="font-weight:700;color:#bfdbfe;margin-bottom:2px">${d.date}</div>
           <div>${mainLabel}：<b class="tabular">${fmtUnit(d.value, mainUnit)} ${mainUnit}</b></div>
           ${compareKey ? `<div>${compareLabel}：<b class="tabular" style="color:#fcd34d">${fmtUnit(d.compare, displayUnit(M[compareKey], 0))} ${displayUnit(M[compareKey], 0)}</b></div>` : ''}`;
-        tt.style.left = Math.max(19, Math.min(81, cxPct)) + '%';
+        tt.style.left = Math.max(22, Math.min(78, cxPct)) + '%';
         tt.style.top = Math.max(26, topPct - 3) + '%';
         tt.classList.add('show');
       });
@@ -2723,8 +3290,8 @@
   /* ═══════════════════════════════════════════════
      四、多维度机构 / 员工排名表
      ═══════════════════════════════════════════════ */
-  const DIM_LABEL = { branch: '支行', unit: '经营单位', backoffice: '中后台', manager: '客户经理' };
-  const dimList = (d) => d === 'manager' ? MANAGERS : d === 'backoffice' ? BACK_OFFICES : d === 'unit' ? UNITS : BRANCHES;
+  const DIM_LABEL = { institution: '机构', backoffice: '中后台', manager: '客户经理' };
+  const dimList = (d) => d === 'manager' ? MANAGERS : d === 'backoffice' ? BACK_OFFICES : INSTITUTIONS;
 
   function rowData(dim) {
     const d = dim || state.dim;
@@ -2738,9 +3305,9 @@
       const day = (((seed % 9) - 2) / 7) * (m.unit === '户' ? 36 : 1.9);
       const month = day * 3.1 + (seed % 5) * 0.22 * (m.unit === '户' ? 20 : 0.9);
       const year = day * 6.4 + (seed % 7) * 0.31 * (m.unit === '户' ? 30 : 1.2);
-      const plan = day * 1.6 - (seed % 4) * 0.28 * (m.unit === '户' ? 18 : 0.7);
       const ytd = day + month + year * 0.35;
-      return { name: r.n, value: v, day, month, quarter: year * 0.72, year, ytd, completion: r.completion || 0, pct: (year / (v || 1)) * 100 };
+      const comp = r.completion != null ? r.completion : Math.max(0.68, Math.min(1.06, 0.96 - i * 0.032));
+      return { name: r.n, value: v, day, month, quarter: year * 0.72, year, ytd, completion: comp, pct: (year / (v || 1)) * 100 };
     });
   }
 
@@ -2749,7 +3316,6 @@
     const rows = rowData().sort((a, b) => b[state.sort] - a[state.sort]);
 
     $('rankTitle').textContent = `${DIM_LABEL[state.dim]}排名 · ${m.name}`;
-    const isCustomerMetric = m.unit === '户';
     const rankLevel = state.dim === 'manager' ? 2 : 1;
     const rankUnit = displayUnit(m, rankLevel);
     const rankScale = displayScale(m, rankLevel);
@@ -2761,14 +3327,17 @@
 
     $('rankBody').innerHTML = rows.map((r, i) => {
       const pcls = dir(r.pct);
+      const fourthMetric = state.sort === 'completion'
+        ? `<span>季度完成率 <b class="${r.completion >= 0.9 ? 'up' : ''}">${(r.completion * 100).toFixed(1)}%</b></span>`
+        : `<span>同比增幅 <b class="${pcls}">${(r.year / (r.value || 1) * 100).toFixed(1)}%</b></span>`;
       return `<tr data-name="${r.name}" class="rank-mobile-row">
         <td colspan="7"><div class="rank-mobile-card">
           <div class="rank-mobile-main"><span class="rank-badge ${i < 3 ? 'r' + (i + 1) : ''}">${i + 1}</span><strong>${r.name}</strong><b>${fmtUnit(r.value * rankScale, rankUnit)} <small>${rankUnit}</small></b></div>
           <div class="rank-mobile-metrics">
-            <span>比上日 <b>${fmtSigned(r.day * rankScale, rankUnit)}</b></span>
-            <span>比上月 <b>${fmtSigned(r.month * rankScale, rankUnit)}</b></span>
-            <span>比上年 <b>${fmtSigned(r.year * rankScale, rankUnit)}</b></span>
-            <span>同比增幅 <b class="${pcls}">${(r.year / (r.value || 1) * 100).toFixed(1)}%</b></span>
+            <span>比上日 <b class="${dir(r.day)}">${fmtSigned(r.day * rankScale, rankUnit)}</b></span>
+            <span>比上月 <b class="${dir(r.month)}">${fmtSigned(r.month * rankScale, rankUnit)}</b></span>
+            <span>比上年 <b class="${dir(r.year)}">${fmtSigned(r.year * rankScale, rankUnit)}</b></span>
+            ${fourthMetric}
           </div>
         </div></td>
       </tr>`;
@@ -2797,7 +3366,7 @@
   function levelItems(cur) {
     const { level: lv, value: v } = cur;
     if (lv === 0) {
-      const d = state.dim === 'manager' ? 'branch' : state.dim;
+      const d = state.dim === 'manager' ? 'institution' : state.dim;
       return dimList(d).map((r) => ({ level: 1, name: r.n, value: v * r.w, tag: DIM_LABEL[d] }));
     }
     if (lv === 1) return MANAGERS.map((r, i) => ({ level: 2, name: r.n, value: v * r.w, tag: `管户 ${Math.max(12, 42 - i * 4)} 户` }));
@@ -3150,7 +3719,7 @@
   }
 
   /* ═══════════════════════════════════════════════
-     七、开门红全屏战报（5个子页签 + 首列冻结表格）
+     七、开门红全屏战报（2026马年 · 万马奔腾 · 机构赛马争先）
      ═══════════════════════════════════════════════ */
   const KR_REPORTS = {
     deposit: { title: '开门红对公存款战报', unit: '亿元', cols: ['经营单位', '余额目标', '较目标', '日均目标', '较目标', '较基数', '目标进度'] },
@@ -3160,82 +3729,339 @@
   };
 
   const KR_CORE = [
-    { nm: '对公存款余额', val: '1,074.09', unit: '亿元', ft: '日+0.09 月+0.83 年+3.67' },
-    { nm: '对公存款日均', val: '2,178.25', unit: '亿元', ft: '日+0.09 月+0.83 年+3.67' },
-    { nm: '对公活期存款余额', val: '7,391.23', unit: '亿元', ft: '日+0.09 月+0.83 年+3.67' },
-    { nm: '对公活期存款日均', val: '2,234.21', unit: '亿元', ft: '日+0.09 月+0.83 年+3.67' },
-    { nm: '公司纯贷款余额', val: '3,740.13', unit: '亿元', ft: '日+0.09 月+0.83 年+3.67' },
-    { nm: '对公有效户', val: '2,178', unit: '户', ft: '日+0.09 月+0.83 年+3.67' },
-    { nm: '服务实体经济用信户', val: '80', unit: '户', ft: '日+0.09 月+0.83 年+3.67' },
-    { nm: '新开发基础客户', val: '96', unit: '户', ft: '日+0.09 月+0.83 年+3.67' }
+    { nm: '对公存款余额', val: 512.40, unit: '亿元', day: 1.85, month: 14.20, year: 42.60, targetTab: 'deposit' },
+    { nm: '对公存款日均', val: 495.80, unit: '亿元', day: 0.92, month: 11.40, year: 35.10, targetTab: 'deposit' },
+    { nm: '对公活期存款余额', val: 204.60, unit: '亿元', day: -0.64, month: 6.30, year: 18.40, targetTab: 'structure' },
+    { nm: '对公活期存款日均', val: 196.30, unit: '亿元', day: 0.45, month: 5.10, year: 14.80, targetTab: 'structure' },
+    { nm: '公司纯贷款余额', val: 328.50, unit: '亿元', day: 2.10, month: 16.80, year: 31.20, targetTab: 'asset' },
+    { nm: '对公有效户', val: 2960, unit: '户', day: 14, month: 92, year: 340, targetTab: 'customer' },
+    { nm: '服务实体经济用信户', val: 645, unit: '户', day: 3, month: 24, year: 88, targetTab: 'customer' },
+    { nm: '新开发基础客户', val: 1180, unit: '户', day: 8, month: 56, year: 210, targetTab: 'customer' }
   ];
 
-  function krRows(kind) {
-    return INSTITUTIONS.map((b, i) => {
-      const target = +(62 - i * 2.65).toFixed(2);
-      const actual = +(target * (0.86 + ((i * 7) % 29) / 100)).toFixed(2);
-      const diff = actual - target;
-      const avgT = +(target * 0.96).toFixed(2);
-      const avgD = +(actual * 0.985 - avgT).toFixed(2);
-      const prog = Math.round((actual / target) * 100);
-      const net = (i % 5) - 1, p1 = 72 + ((i * 17) % 49), nb = Math.round(((i % 6) + 2) * 13), p2 = 68 + ((i * 23) % 55);
-      const loan = +(38 - i * 1.4).toFixed(2), lp = Math.round(48 + ((i * 29) % 220));
-      const tech = +(loan * 0.22).toFixed(2), green = +(loan * 0.16).toFixed(2), two = +(loan * 0.31).toFixed(2), tuo = +(loan * 0.09 * (i % 3 ? 1 : -1)).toFixed(2);
+  const KR_RACE_DIMS = [
+    { key: 'overall', label: '综合争先', targetTab: 'deposit', list: [
+      { name: '营业部', score: 98.4, txt: '98.4分' },
+      { name: '学府路支行', score: 95.2, txt: '95.2分' },
+      { name: '兴江路支行', score: 92.8, txt: '92.8分' }
+    ]},
+    { key: 'deposit', label: '存款达成', targetTab: 'deposit', list: [
+      { name: '营业部', score: 108.5, txt: '108.5%' },
+      { name: '自贸区支行', score: 104.2, txt: '104.2%' },
+      { name: '哈西支行', score: 101.6, txt: '101.6%' }
+    ]},
+    { key: 'customer', label: '有效户拓新', targetTab: 'customer', list: [
+      { name: '学府路支行', score: 114.0, txt: '114.0%' },
+      { name: '营业部', score: 109.2, txt: '109.2%' },
+      { name: '公司营销一部', score: 103.5, txt: '103.5%' }
+    ]},
+    { key: 'asset', label: '纯贷投放', targetTab: 'asset', list: [
+      { name: '兴江路支行', score: 118.0, txt: '118.0%' },
+      { name: '营业部', score: 112.4, txt: '112.4%' },
+      { name: '公司营销二部', score: 106.8, txt: '106.8%' }
+    ]}
+  ];
 
-      if (kind === 'deposit') return [b.n, target.toFixed(2), s2(diff), avgT.toFixed(2), s2(avgD), s2(diff * 0.72), cell(prog + '%', prog >= 100 ? 'yellow' : prog < 90 ? 'green' : '')];
-      if (kind === 'customer') return [b.n, net, cell(p1 + '%', p1 >= 100 ? 'yellow' : p1 < 85 ? 'green' : ''), nb, cell(p2 + '%', p2 >= 100 ? 'yellow' : p2 < 85 ? 'green' : ''), Math.round((i + 3) * 11)];
-      if (kind === 'asset') return [b.n, loan.toFixed(2), cell(lp + '%', lp >= 100 ? 'yellow' : lp < 80 ? 'green' : ''), tech.toFixed(2), green.toFixed(2), two.toFixed(2), cell(s2(tuo), tuo < 0 ? 'green' : '')];
-      const bal = actual * 1.18, cur = bal * (0.36 + (i % 5) * 0.05), reg = bal * 0.44, mar = bal * 0.11, oth = bal - cur - reg - mar, share = Math.round((cur / bal) * 100);
-      return [b.n, bal.toFixed(2), cell(cur.toFixed(2), 'orange'), cell(reg.toFixed(2), 'yellow'), mar.toFixed(2), oth.toFixed(2), cell(share + '%', share >= 45 ? 'yellow' : share < 38 ? 'green' : '')];
+  const GALLOPING_HORSE_ART = `<svg class="kr-hero-art" viewBox="0 0 220 120" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="horseGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff6cf" stop-opacity="0.95"/>
+        <stop offset="50%" stop-color="#ffd466" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.55"/>
+      </linearGradient>
+      <linearGradient id="horseSub" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffe799" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.12"/>
+      </linearGradient>
+    </defs>
+    <!-- 祥云与速度流线 -->
+    <path d="M18 98c24-8 52-10 86-4 32 6 62 4 98-8" stroke="#ffd86b" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round"/>
+    <path d="M36 108c30-6 64-6 104 0 26 4 48 2 68-4" stroke="#ffeaa8" stroke-width="1.2" stroke-opacity="0.32" stroke-linecap="round"/>
+    <path d="M26 48h34M16 62h42M32 76h28" stroke="#ffd86b" stroke-width="1.6" stroke-opacity="0.42" stroke-linecap="round" stroke-dasharray="10 6"/>
+    <!-- 后景随行奔马（万马奔腾意象） -->
+    <path d="M62 84c7-10 15-14 25-15l6-12-8-4c4-7 12-12 21-13l8-6 2 8c5 3 8 7 9 12l-7 4-4-2-5 10c5 5 9 11 10 18h-9c-1-5-4-9-8-12l-6 12h-9l5-13c-7 1-13 5-18 13h-11Z" fill="url(#horseSub)"/>
+    <!-- 主景昂首领跑骏马 -->
+    <path d="M108 94c10-14 21-20 34-21l9-17-11-6c6-10 17-17 29-18l11-9 3 11c6 4 11 10 12 17l-10 6-6-2-7 14c7 6 12 15 14 25h-12c-2-7-6-13-11-17l-9 17h-13l7-18c-9 1-17 7-25 18h-15Z" fill="url(#horseGold)"/>
+    <!-- 鎏金星芒 -->
+    <circle cx="145" cy="18" r="2.2" fill="#fff3b8"/>
+    <circle cx="198" cy="28" r="1.8" fill="#ffd86b"/>
+    <circle cx="92" cy="34" r="1.6" fill="#ffe799"/>
+  </svg>`;
+
+  const MINI_HORSE_SVG = `<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M4 18c2-2.8 4.2-4 6.8-4.2l1.8-3.4-2.2-1.2c1.2-2 3.4-3.5 5.8-3.7l2.2-1.8.6 2.2c1.3.7 2.2 1.9 2.4 3.4l-2 1.2-1.1-.5-1.4 2.9c1.4 1.3 2.5 3 2.9 5h-2.5c-.4-1.4-1.2-2.6-2.3-3.4L13.2 18h-2.6l1.4-3.6c-1.8.2-3.4 1.3-5 3.6H4Z"/></svg>`;
+
+  function initKrBranchOptions() {
+    const sel = $('krBranchSelect');
+    if (!sel) return;
+    sel.innerHTML = `<option value="all">全行汇总</option>` + INSTITUTIONS.map((b) => `<option value="${b.n}">${b.n}</option>`).join('');
+    sel.value = state.krBranch;
+  }
+
+  function formatKrVal(v, unit) {
+    return unit === '户' ? Math.round(v).toLocaleString('zh-CN') : v.toFixed(2);
+  }
+
+  function formatKrDelta(v, unit) {
+    if (unit === '户') {
+      const iv = Math.round(v);
+      return (iv > 0 ? '+' : iv < 0 ? '-' : '') + Math.abs(iv);
+    }
+    return (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(2);
+  }
+
+  function formatKrPct(delta, current) {
+    const prev = current - delta;
+    const pct = prev > 0 ? (delta / prev) * 100 : 0;
+    return (pct > 0 ? '+' : pct < 0 ? '-' : '') + Math.abs(pct).toFixed(2) + '%';
+  }
+
+  function krCardData(c, idx) {
+    const instIdx = INSTITUTIONS.findIndex((b) => b.n === state.krBranch);
+    const scale = instIdx === -1 ? 1 : INSTITUTIONS[instIdx].w;
+    const dateF = state.krDateFactor;
+    const jitter = instIdx === -1 ? 1 : (0.92 + ((instIdx * 5 + idx * 3) % 17) * 0.01);
+    const val = c.val * scale * dateF * jitter;
+    const dayScale = instIdx === -1 ? 1 : (scale * (0.85 + ((instIdx + idx) % 5) * 0.08));
+    const day = c.day * dayScale * dateF;
+    const month = c.month * scale * dateF * (instIdx === -1 ? 1 : (0.9 + ((instIdx * 3 + idx) % 5) * 0.05));
+    const year = c.year * scale * dateF * (instIdx === -1 ? 1 : (0.88 + ((instIdx * 2 + idx) % 6) * 0.05));
+    return { val, day, month, year };
+  }
+
+  function krTableData(kind) {
+    const df = state.krDateFactor;
+    let sumC1 = 0, sumC2 = 0, sumC3 = 0, sumC4 = 0, sumC5 = 0, sumC6 = 0;
+
+    const rows = INSTITUTIONS.map((b, i) => {
+      const target = +(62 - i * 2.65) * df;
+      const actual = +(target * (0.86 + ((i * 7) % 29) / 100));
+      const diff = actual - target;
+      const avgT = +(target * 0.96);
+      const avgD = +(actual * 0.985 - avgT);
+      const baseDiff = diff * 0.72;
+      const prog = Math.round((actual / (target || 1)) * 100);
+
+      const net = (i % 5) - 1;
+      const p1 = 72 + ((i * 17) % 49);
+      const nb = Math.round(((i % 6) + 2) * 13 * df);
+      const p2 = 68 + ((i * 23) % 55);
+      const addGoal = Math.round((i + 3) * 11 * df);
+
+      const loan = +(38 - i * 1.4) * df;
+      const lp = Math.round(48 + ((i * 29) % 220));
+      const tech = loan * 0.22;
+      const green = loan * 0.16;
+      const two = loan * 0.31;
+      const tuo = loan * 0.09 * (i % 3 ? 1 : -1);
+
+      const bal = actual * 1.18;
+      const cur = bal * (0.36 + (i % 5) * 0.05);
+      const reg = bal * 0.44;
+      const mar = bal * 0.11;
+      const oth = bal - cur - reg - mar;
+      const share = Math.round((cur / (bal || 1)) * 100);
+
+      const rankBadge = i < 3 ? `<span class="kr-tbl-rank r${i + 1}">${i + 1}</span>` : '';
+      const nameCell = `${rankBadge}${b.n}`;
+
+      if (kind === 'deposit') {
+        sumC1 += target; sumC2 += diff; sumC3 += avgT; sumC4 += avgD; sumC5 += baseDiff; sumC6 += actual;
+        return { name: b.n, cells: [nameCell, target.toFixed(2), s2(diff), avgT.toFixed(2), s2(avgD), s2(baseDiff), cell(prog + '%', prog >= 100 ? 'yellow' : prog < 90 ? 'green' : '')] };
+      }
+      if (kind === 'customer') {
+        sumC1 += net; sumC2 += p1; sumC3 += nb; sumC4 += p2; sumC5 += addGoal;
+        return { name: b.n, cells: [nameCell, net, cell(p1 + '%', p1 >= 100 ? 'yellow' : p1 < 85 ? 'green' : ''), nb, cell(p2 + '%', p2 >= 100 ? 'yellow' : p2 < 85 ? 'green' : ''), addGoal] };
+      }
+      if (kind === 'asset') {
+        sumC1 += loan; sumC2 += lp; sumC3 += tech; sumC4 += green; sumC5 += two; sumC6 += tuo;
+        return { name: b.n, cells: [nameCell, loan.toFixed(2), cell(lp + '%', lp >= 100 ? 'yellow' : lp < 80 ? 'green' : ''), tech.toFixed(2), green.toFixed(2), two.toFixed(2), cell(s2(tuo), tuo < 0 ? 'green' : '')] };
+      }
+      sumC1 += bal; sumC2 += cur; sumC3 += reg; sumC4 += mar; sumC5 += oth;
+      return { name: b.n, cells: [nameCell, bal.toFixed(2), cell(cur.toFixed(2), 'orange'), cell(reg.toFixed(2), 'yellow'), mar.toFixed(2), oth.toFixed(2), cell(share + '%', share >= 45 ? 'yellow' : share < 38 ? 'green' : '')] };
     });
+
+    const n = INSTITUTIONS.length || 1;
+    let totalRow;
+    if (kind === 'deposit') {
+      const totProg = Math.round((sumC6 / (sumC1 || 1)) * 100);
+      totalRow = ['全行合计', sumC1.toFixed(2), s2(sumC2), sumC3.toFixed(2), s2(sumC4), s2(sumC5), totProg + '%'];
+    } else if (kind === 'customer') {
+      totalRow = ['全行合计', sumC1, Math.round(sumC2 / n) + '%', sumC3, Math.round(sumC4 / n) + '%', sumC5];
+    } else if (kind === 'asset') {
+      totalRow = ['全行合计', sumC1.toFixed(2), Math.round(sumC2 / n) + '%', sumC3.toFixed(2), sumC4.toFixed(2), sumC5.toFixed(2), s2(sumC6)];
+    } else {
+      const totShare = Math.round((sumC2 / (sumC1 || 1)) * 100);
+      totalRow = ['全行合计', sumC1.toFixed(2), sumC2.toFixed(2), sumC3.toFixed(2), sumC4.toFixed(2), sumC5.toFixed(2), totShare + '%'];
+    }
+
+    return { rows, totalRow };
   }
 
   function renderKr() {
     $('krTabs').querySelectorAll('.kr-tab').forEach((b) => b.classList.toggle('on', b.dataset.kr === state.kr));
+    const scopeName = state.krBranch === 'all' ? '全行汇总' : state.krBranch;
+    if ($('krBranchLabel')) $('krBranchLabel').textContent = scopeName;
+    if ($('krDateDisplay')) $('krDateDisplay').textContent = state.krDate;
+    if ($('krDatePicker')) $('krDatePicker').value = state.krDate;
 
-    if (state.kr === 'kpi') {
-      const cards = KR_CORE.map((c, i) => `
-        <div class="kr-kpi-card">
-          <span class="no">${('0' + (i + 1)).slice(-2)}</span>
-          <div class="nm">${c.nm}</div>
-          <div class="val-row">
-            <span class="pub-tag">已发布</span>
-            <span class="num tabular">${c.val}<em>${c.unit}</em></span>
+    const bodyEl = $('krBody');
+    const isKpi = state.kr === 'kpi';
+    bodyEl.classList.toggle('is-kpi-view', isKpi);
+    bodyEl.classList.toggle('is-table-view', !isKpi);
+
+    if (isKpi) {
+      const cards = KR_CORE.map((c, i) => {
+        const d = krCardData(c, i);
+        const rowsHtml = [
+          ['比上日', d.day],
+          ['比上月', d.month],
+          ['比上年', d.year]
+        ].map(([lb, delta]) => {
+          const cls = dir(delta);
+          return `<div class="kr-delta-row">
+            <span class="kr-delta-lb">${lb}</span>
+            <span class="kr-delta-abs tabular ${cls}">${formatKrDelta(delta, c.unit)}</span>
+            <span class="kr-delta-pct tabular ${cls}">${formatKrPct(delta, d.val)}</span>
+          </div>`;
+        }).join('');
+
+        return `
+          <button type="button" class="kr-kpi-card" data-jump-kr="${c.targetTab}" aria-label="${c.nm}">
+            <div class="kr-kpi-pill">${c.nm}</div>
+            <div class="kr-kpi-num tabular">${formatKrVal(d.val, c.unit)}<em>${c.unit}</em></div>
+            <div class="kr-kpi-deltas">${rowsHtml}</div>
+          </button>`;
+      }).join('');
+
+      const bannerHtml = state.krBannerCollapsed
+        ? `<div class="kr-hero-banner collapsed">
+            ${GALLOPING_HORSE_ART}
+            <div class="kr-hero-row">
+              <div class="kr-hero-title">2026 丙午马年 · 万马奔腾开门红</div>
+              <button type="button" class="kr-hero-toggle" id="krBannerToggle">展开 ▾</button>
+            </div>
+          </div>`
+        : `<div class="kr-hero-banner">
+            ${GALLOPING_HORSE_ART}
+            <div class="kr-hero-row">
+              <div>
+                <div class="kr-hero-kicker">丙午马年 · 2026 旺季战报</div>
+                <div class="kr-hero-title">万马奔腾 · 对公开门红</div>
+                <div class="kr-hero-sub">策马扬鞭 · 争先创优 · ${scopeName} 8 项核心指标</div>
+                <div class="kr-hero-tags">
+                  <span class="kr-hero-tag">全行赛马争先</span>
+                  <span class="kr-hero-tag">8 项核心指标</span>
+                </div>
+              </div>
+              <button type="button" class="kr-hero-toggle" id="krBannerToggle">收起 ▴</button>
+            </div>
+          </div>`;
+
+      const activeRace = KR_RACE_DIMS.find((d) => d.key === state.krRaceDim) || KR_RACE_DIMS[0];
+      const maxScore = Math.max(...activeRace.list.map((x) => x.score), 100);
+      const raceChipsHtml = KR_RACE_DIMS.map((d) =>
+        `<button type="button" class="kr-race-chip ${d.key === state.krRaceDim ? 'on' : ''}" data-race-dim="${d.key}">${d.label}</button>`
+      ).join('');
+      const raceItemsHtml = activeRace.list.map((item, idx) => {
+        const pct = Math.min(96, Math.max(46, Math.round((item.score / maxScore) * 92)));
+        const isSel = state.krBranch === item.name;
+        return `<button type="button" class="kr-race-item ${isSel ? 'is-active' : ''}" data-race-branch="${item.name}">
+          <span class="kr-race-rank r${idx + 1}">${idx + 1}</span>
+          <span class="kr-race-name">${item.name}</span>
+          <div class="kr-race-track">
+            <div class="kr-race-fill" style="width:${pct}%">
+              <span class="kr-race-horse" aria-hidden="true">${MINI_HORSE_SVG}</span>
+            </div>
           </div>
-          <div class="ft">${c.ft}</div>
-        </div>
-      `).join('');
+          <span class="kr-race-val tabular">${item.txt}</span>
+        </button>`;
+      }).join('');
 
-      $('krBody').innerHTML = `
-        <div class="kr-kpi-top"><b>开门红 · 8 项核心指标</b><span>已发布 8 / 8</span></div>
-        <div class="kr-kpi-sub">数据日期：2026-01-27 · 8 项核心指标已全部发布</div>
-        <div class="kr-prog"><span>发布进度</span><span class="kr-prog-track"><i></i></span><b style="color:#ffd76a">100%</b></div>
+      bodyEl.innerHTML = `
+        ${bannerHtml}
+        <div class="kr-board-hd">
+          <div class="kr-board-title"><span>看板指标</span><span class="kr-scope-tag">${scopeName}</span></div>
+          <span class="kr-board-unit">单位：亿元、户、%</span>
+        </div>
         <div class="kr-kpi-grid">${cards}</div>
-        <div class="kr-note">指标清单：对公存款余额、对公存款日均、对公活期存款余额、对公活期存款日均、公司纯贷款余额、对公有效户、服务实体经济用信户、新开发基础客户。<br>注：数据取自哈尔滨分行历史开门红战报（2026-01-27），仅作展示。</div>`;
+        <div class="kr-race-card">
+          <div class="kr-race-hd">
+            <div class="kr-race-title"><span>万马奔腾 · 机构赛马争先榜</span></div>
+            <button type="button" class="kr-race-more" id="krRaceFullBtn" data-jump-kr="${activeRace.targetTab}">完整榜单 ›</button>
+          </div>
+          <div class="kr-race-chips">${raceChipsHtml}</div>
+          <div class="kr-race-list">${raceItemsHtml}</div>
+        </div>
+        <div class="kr-note is-light">点击任意指标卡，可直达对应机构战报表。</div>`;
+
+      const toggleBtn = $('krBannerToggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          state.krBannerCollapsed = !state.krBannerCollapsed;
+          renderKr();
+        });
+      }
+      bodyEl.querySelectorAll('[data-jump-kr]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.kr = el.dataset.jumpKr;
+          renderKr();
+          bodyEl.scrollTop = 0;
+        });
+      });
+      bodyEl.querySelectorAll('[data-race-dim]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          state.krRaceDim = chip.dataset.raceDim;
+          renderKr();
+        });
+      });
+      bodyEl.querySelectorAll('[data-race-branch]').forEach((rowBtn) => {
+        rowBtn.addEventListener('click', () => {
+          const bn = rowBtn.dataset.raceBranch;
+          state.krBranch = state.krBranch === bn ? 'all' : bn;
+          initKrBranchOptions();
+          renderKr();
+          toast(state.krBranch === 'all' ? '已恢复全行汇总视图' : `已切换至 ${state.krBranch} 看板`);
+        });
+      });
       return;
     }
 
     const cfg = KR_REPORTS[state.kr];
-    $('krBody').innerHTML = `
+    const { rows, totalRow } = krTableData(state.kr);
+    const scopeHint = state.krBranch === 'all' ? '全部 14 家机构' : `已高亮：${state.krBranch}`;
+    bodyEl.innerHTML = `
+      <div class="kr-table-ribbon">
+        <span>2026 丙午马年 · 万马奔腾</span>
+        <span>策马争先 · 战况通报</span>
+      </div>
       <div class="kr-title">${cfg.title}</div>
-      <div class="kr-meta"><span>数据日期：2026-03-17</span><span>单位：${cfg.unit}</span></div>
+      <div class="kr-meta"><span>数据日期：${state.krDate}</span><span>${scopeHint} · 单位：${cfg.unit}</span></div>
       <div class="kr-table-shell">
         <div class="kr-scroll">
           <table class="kr-table">
             <thead><tr>${cfg.cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead>
-            <tbody>${krRows(state.kr).map((r) => `<tr>${r.map((x) => {
+            <tbody>${rows.map((r) => `<tr class="${state.krBranch === r.name ? 'kr-row-selected' : ''}">${r.cells.map((x) => {
               const o = typeof x === 'object' ? x : { v: x, c: '' };
               return `<td class="${o.c}">${o.v}</td>`;
             }).join('')}</tr>`).join('')}</tbody>
+            <tfoot><tr class="kr-total-row">${totalRow.map((x) => `<td>${x}</td>`).join('')}</tr></tfoot>
           </table>
         </div>
       </div>
-      <div class="kr-note">首列已冻结，左右滑动表格可查看完整指标。<br>注：黄色代表进度达标，绿色代表低于目标或负增长，橙色代表重点关注项。</div>`;
+      <div class="kr-note">首列已冻结，左右滑动表格可查看完整指标；底部汇总全行合计。<br>注：黄色代表进度达标，绿色代表低于目标或负增长，橙色代表重点关注项。</div>`;
+
+    const selRow = bodyEl.querySelector('tr.kr-row-selected');
+    if (selRow) {
+      setTimeout(() => selRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60);
+    }
   }
 
   function openKr() {
     closeAllSheets();
     state.kr = 'kpi';
+    state.krDate = state.date;
+    state.krDateFactor = state.dateFactor;
+    initKrBranchOptions();
     renderKr();
     $('kr').classList.add('show');
     lockBody(true);
@@ -3313,10 +4139,14 @@
       state.dateFactor = Math.max(0.72, 1 - Math.max(0, months) * 0.012);
     }
     const md = v.slice(5).replace('-', '.');
+    const ym = `${v.slice(0, 4)}年${Number(v.slice(5, 7))}月`;
     $('kpiHint').textContent = `T-1 数据（${md}）· 点击查看趋势`;
     $('structHint').textContent = `T-1 · ${md}`;
+    if ($('rankPeriodHint')) $('rankPeriodHint').textContent = ym;
+    state.rtTime = `${v.slice(5)} 15:02`;
     state.activeChartIdx = -1;
     hideChartTooltip();
+    renderDemoRank();
     renderKpis();
     renderStructure();
     renderCust();
@@ -3326,34 +4156,38 @@
     toast(`数据日期已切换为 ${v}`);
   }
 
-  /* ── 综合排名交互 ── */
-  const demoRankState = { entity: 'institution', mode: 'overall', point: 'deposit' };
+  /* ── 综合排名交互（含赛道筛选、总积分视图、规则说明与口径穿透） ── */
+  const demoRankState = { entity: 'institution', track: 'all', mode: 'overall', point: 'points' };
+  const TRACK_NAMES = { all: '全行机构', corp_branch: '对公支行', corp_dept: '对公营销部', retail_other: '零售及综合' };
   const DEMO_RANKS = {
     institution: [
-      { name: '学府路支行', overall: 96.8, completion: 98.2, changes: [2,-1,3] },
-      { name: '兴江路支行', overall: 93.2, completion: 94.7, changes: [-1,2,1] },
-      { name: '哈西支行', overall: 91.5, completion: 91.3, changes: [1,0,-2] },
-      { name: '南通大街支行', overall: 89.4, completion: 88.6, changes: [-2,-1,2] },
-      { name: '自贸区支行', overall: 86.7, completion: 85.4, changes: [3,1,0] },
-      { name: '零售营销一部', overall: 84.9, completion: 83.5, changes: [-1,2,-1] },
-      { name: '零售营销三部', overall: 82.5, completion: 80.8, changes: [2,-2,1] },
-      { name: '财私直营中心', overall: 80.6, completion: 78.4, changes: [-1,1,2] },
-      { name: '公司营销一部', overall: 78.1, completion: 76.2, changes: [1,-1,0] },
-      { name: '公司营销二部', overall: 76.4, completion: 73.9, changes: [-2,1,-1] },
-      { name: '公司营销三部', overall: 74.3, completion: 71.6, changes: [1,0,2] },
-      { name: '公司营销七部', overall: 72.8, completion: 69.7, changes: [-1,-2,1] },
-      { name: '收单业务营销部', overall: 70.2, completion: 67.8, changes: [2,1,-1] },
-      { name: '营业部', overall: 68.5, completion: 65.2, changes: [-1,2,0] }
+      { name: '营业部', track: 'corp_branch', overall: 96.8, completion: 98.2, changes: [2,-1,3] },
+      { name: '学府路支行', track: 'corp_branch', overall: 94.5, completion: 95.6, changes: [1,1,2] },
+      { name: '兴江路支行', track: 'corp_branch', overall: 92.1, completion: 93.4, changes: [-1,2,1] },
+      { name: '自贸区支行', track: 'corp_branch', overall: 89.6, completion: 90.2, changes: [2,0,-1] },
+      { name: '公司营销一部', track: 'corp_dept', overall: 87.9, completion: 88.5, changes: [1,-1,2] },
+      { name: '公司营销二部', track: 'corp_dept', overall: 85.4, completion: 86.1, changes: [-2,1,0] },
+      { name: '公司营销三部', track: 'corp_dept', overall: 83.7, completion: 84.3, changes: [3,1,-1] },
+      { name: '公司营销七部', track: 'corp_dept', overall: 81.2, completion: 81.8, changes: [-1,-2,1] },
+      { name: '南通大街支行', track: 'retail_other', overall: 79.5, completion: 80.4, changes: [1,0,1] },
+      { name: '哈西支行', track: 'retail_other', overall: 77.8, completion: 78.9, changes: [-1,1,-1] },
+      { name: '零售营销一部', track: 'retail_other', overall: 75.6, completion: 76.5, changes: [2,-1,0] },
+      { name: '零售营销三部', track: 'retail_other', overall: 73.4, completion: 74.2, changes: [-1,0,-2] },
+      { name: '财私直营中心', track: 'retail_other', overall: 71.8, completion: 72.6, changes: [1,1,0] },
+      { name: '收单业务营销部', track: 'retail_other', overall: 69.5, completion: 70.3, changes: [0,-1,1] }
     ],
     manager: [
-      { name: '张晨', overall: 97.1, completion: 99.1, points: 1134, deposit: 420, customer: 318, financing: 276, achievement: 120, changes: [2,-1,3] },
-      { name: '李悦', overall: 94.6, completion: 96.4, points: 1088, deposit: 395, customer: 302, financing: 281, achievement: 110, changes: [-1,2,1] },
-      { name: '王凯', overall: 91.8, completion: 92.7, points: 1003, deposit: 368, customer: 284, financing: 255, achievement: 96, changes: [1,0,-2] },
-      { name: '刘敏', overall: 89.5, completion: 90.2, points: 913, deposit: 330, customer: 260, financing: 235, achievement: 88, changes: [-2,-1,2] },
-      { name: '赵宁', overall: 87.3, completion: 86.8, points: 852, deposit: 310, customer: 242, financing: 218, achievement: 82, changes: [3,1,0] }
+      { name: '张晨', dept: '营业部', overall: 97.1, completion: 99.1, points: 1134, deposit: 420, customer: 318, financing: 276, achievement: 120, changes: [2,-1,3] },
+      { name: '李悦', dept: '学府路支行', overall: 94.6, completion: 96.4, points: 1088, deposit: 395, customer: 302, financing: 281, achievement: 110, changes: [-1,2,1] },
+      { name: '王凯', dept: '兴江路支行', overall: 91.8, completion: 92.7, points: 1003, deposit: 368, customer: 284, financing: 255, achievement: 96, changes: [1,0,-2] },
+      { name: '刘敏', dept: '公司营销一部', overall: 89.5, completion: 90.2, points: 913, deposit: 330, customer: 260, financing: 235, achievement: 88, changes: [-2,-1,2] },
+      { name: '赵宁', dept: '自贸区支行', overall: 87.3, completion: 86.8, points: 852, deposit: 310, customer: 242, financing: 218, achievement: 82, changes: [3,1,0] },
+      { name: '孙浩', dept: '公司营销二部', overall: 84.9, completion: 84.1, points: 798, deposit: 288, customer: 226, financing: 206, achievement: 78, changes: [1,-1,1] },
+      { name: '周颖', dept: '公司营销三部', overall: 82.4, completion: 81.5, points: 745, deposit: 266, customer: 212, financing: 193, achievement: 74, changes: [-1,0,1] },
+      { name: '陈静', dept: '南通大街支行', overall: 80.1, completion: 79.2, points: 696, deposit: 248, customer: 198, financing: 180, achievement: 70, changes: [2,1,-1] }
     ]
   };
-  const POINT_LABELS = { deposit: '存款业绩积分', customer: '客户开发积分', financing: '融资业绩积分', achievement: '达标积分' };
+  const POINT_LABELS = { points: '业绩总积分', deposit: '存款业绩积分', customer: '客户开发积分', financing: '融资业绩积分', achievement: '达标积分' };
   function currentRankMode() {
     return demoRankState.entity === 'institution'
       ? [{ key: 'overall', label: '月度综合排名', valueLabel: '综合得分', unit: '分' }, { key: 'completion', label: '完成率排名', valueLabel: '完成率', unit: '%' }]
@@ -3362,47 +4196,139 @@
   function renderDemoRank() {
     const modes = currentRankMode();
     if (!modes.some(m => m.key === demoRankState.mode)) demoRankState.mode = modes[0].key;
-    $('demoMetricSeg').innerHTML = modes.map((m,i) => `<button type="button" class="sort-chip ${demoRankState.mode===m.key?'on':''}" data-mode="${m.key}">${m.label}</button>`).join('');
+    $('demoTrackSeg').classList.toggle('hide', demoRankState.entity !== 'institution');
+    $('demoTrackSeg').querySelectorAll('[data-track]').forEach(b => b.classList.toggle('on', b.dataset.track === demoRankState.track));
+    $('demoMetricSeg').innerHTML = modes.map(m => `<button type="button" class="sort-chip ${demoRankState.mode===m.key?'on':''}" data-mode="${m.key}">${m.label}</button>`).join('');
     $('demoPointsSeg').classList.toggle('hide', demoRankState.mode !== 'points');
     $('demoPointsSeg').querySelectorAll('[data-point]').forEach(b => b.classList.toggle('on', b.dataset.point === demoRankState.point));
     $('demoEntitySeg').querySelectorAll('[data-entity]').forEach(b => b.classList.toggle('on', b.dataset.entity === demoRankState.entity));
     const selectedMode = modes.find(m => m.key === demoRankState.mode);
     const valueKey = demoRankState.mode === 'managerCompletion' ? 'completion' : demoRankState.mode === 'points' ? demoRankState.point : demoRankState.mode;
-    const rows = [...DEMO_RANKS[demoRankState.entity]].sort((a,b) => b[valueKey] - a[valueKey]);
+    let rawList = DEMO_RANKS[demoRankState.entity];
+    if (demoRankState.entity === 'institution' && demoRankState.track !== 'all') {
+      rawList = rawList.filter(r => r.track === demoRankState.track);
+    }
+    const rows = [...rawList].sort((a,b) => b[valueKey] - a[valueKey]);
+    const leader = rows[0] || { name: '—' };
+    const entityNoun = demoRankState.entity === 'institution' ? '机构' : '客户经理';
+    const countLabel = demoRankState.entity === 'institution' ? '上榜机构' : '上榜人数';
+    $('compOverview').innerHTML = `
+      <div class="comp-ov-item"><span>榜单范围</span><strong>${demoRankState.entity === 'institution' ? TRACK_NAMES[demoRankState.track] : '对公客户经理'}</strong></div>
+      <div class="comp-ov-item"><span>${countLabel}</span><strong>${rows.length} ${demoRankState.entity === 'institution' ? '家' : '人'}</strong></div>
+      <div class="comp-ov-item"><span>当前榜首</span><strong>${leader.name}</strong></div>
+    `;
+    if ($('demoRankColHead')) {
+      $('demoRankColHead').textContent = `${entityNoun} / ${selectedMode.valueLabel}`;
+    }
     const title = demoRankState.mode === 'points' ? POINT_LABELS[demoRankState.point] + '排名' : selectedMode.label;
-    $('demoRankSummary').innerHTML = `<div style="font-size:13px;font-weight:750">${demoRankState.entity === 'institution' ? '机构' : '客户经理'} · ${title}</div>`;
-    $('demoRankRows').innerHTML = rows.map((r,i) => `<div class="rank-change-row"><div class="rank-ident"><span class="rank-badge ${i<3?'r'+(i+1):''}">${i+1}</span><strong>${r.name}</strong><button type="button" class="rank-score" data-score-name="${r.name}" aria-label="查看${r.name}指标构成">${r[valueKey].toLocaleString('zh-CN')}${selectedMode.unit}</button></div>${r.changes.map((delta,idx)=>`<span class="rank-move ${delta>0?'up':delta<0?'down':'flat'}">${idx===0?'': ''}${delta>0?'↑':delta<0?'↓':'—'}${delta===0?'':Math.abs(delta)+'位'}</span>`).join('')}</div>`).join('');
+    const scopePrefix = demoRankState.entity === 'institution' ? TRACK_NAMES[demoRankState.track] : '客户经理';
+    $('demoRankSummary').innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:750"><span>${scopePrefix} · ${title}</span><span style="font-size:10.5px;font-weight:500;color:#7c89a6">点击查看明细 ›</span></div>`;
+    $('demoRankRows').innerHTML = rows.map((r,i) => {
+      const subText = demoRankState.entity === 'manager' && r.dept
+        ? `<span class="rank-sub-dept">${r.dept}</span>`
+        : (demoRankState.entity === 'institution' && demoRankState.track === 'all' ? `<span class="rank-sub-dept">${TRACK_NAMES[r.track]}</span>` : '');
+      return `<div class="rank-change-row" data-score-name="${r.name}" role="button" tabindex="0" aria-label="查看${r.name}指标构成"><div class="rank-ident"><span class="rank-badge ${i<3?'r'+(i+1):''}">${i+1}</span><div class="rank-name-col"><strong>${r.name}</strong>${subText}</div><span class="rank-score tabular">${r[valueKey].toLocaleString('zh-CN')}${selectedMode.unit}</span></div>${r.changes.map(delta=>`<span class="rank-move ${delta>0?'up':delta<0?'down':'flat'}">${delta>0?'↑':delta<0?'↓':'—'}${delta===0?'':Math.abs(delta)+'位'}</span>`).join('')}</div>`;
+    }).join('');
   }
   function detailItems(rowIndex) {
-    const factor = Math.max(.62, 1 - rowIndex * .035);
-    const metric = (name, amount, unit, completion, gap) => ({ name, actual: `${amount > 0 ? '+' : ''}${(amount*factor).toFixed(2)}${unit}`, completion: `${Math.max(62,completion-rowIndex*1.7).toFixed(1)}%`, gap: `${gap > 0 ? '+' : ''}${(gap*factor).toFixed(2)}${unit}` });
+    const idx = Math.max(0, rowIndex);
+    const factor = Math.max(.62, 1 - idx * .032);
+    const fmtMetricVal = (v, unit, signedFlag) => {
+      const num = unit === '户' ? Math.round(v) : Number(v.toFixed(2));
+      const str = unit === '户' ? String(Math.abs(num)) : Math.abs(num).toFixed(2);
+      const prefix = num > 0 ? (signedFlag ? '+' : '') : num < 0 ? '-' : '';
+      return `${prefix}${str}${unit}`;
+    };
+    const metric = (name, caliber, amount, unit, completion, gap) => {
+      const compVal = Math.max(62, completion - idx * 1.6);
+      const gapVal = unit === '户' ? (gap > 0 ? Math.max(1, Math.round(gap * factor)) : Math.min(-1, Math.round(gap * factor))) : Number((gap * factor).toFixed(2));
+      return {
+        name,
+        caliber,
+        actual: fmtMetricVal(amount * factor, unit, true),
+        completion: `${compVal.toFixed(1)}%`,
+        compCls: compVal >= 100 ? 'up' : '',
+        gap: fmtMetricVal(gapVal, unit, true),
+        gapCls: gapVal > 0 ? 'up' : gapVal < 0 ? 'down' : ''
+      };
+    };
     if (demoRankState.entity === 'institution') return [
-      { group: '存款业务', items: [metric('对公一般性存款日均净增',1.82,'亿元',104.2,.07),metric('对公活期存款日均净增',.86,'亿元',96.8,-.03)] },
-      { group: '贷款业务', items: [metric('对公贷款余额增量',.72,'亿元',101.6,.01)] },
-      { group: '客户业务', items: [metric('对公有效户净增',12,'户',108.5,1),metric('新开发对公客户',8,'户',95.4,-1)] },
-      { group: '阶段任务', items: [metric('当季对公存款日均',.43,'亿元',99.2,-.01)] }
+      { group: '负债类指标（权重 45%）', items: [
+        metric('对公一般性存款日均净增', '考核口径：含一般性及协定存款，剔除同业与结构性波动', 1.82, '亿元', 104.2, .07),
+        metric('对公活期存款日均净增', '考核口径：活期、协定及通知存款日均较年初增量', .86, '亿元', 96.8, -.03)
+      ]},
+      { group: '融资类指标（权重 30%）', items: [
+        metric('公司用信净额增量', '考核口径：公司纯贷款及表内外用信净额，跟踪周周达节奏', .72, '亿元', 101.6, .01)
+      ]},
+      { group: '客户类指标（权重 25%）', items: [
+        metric('对公有效户净增', '考核口径：存款日均 ≥ 10万元（含3000万以上重点户）', 12, '户', 108.5, 2),
+        metric('余额10万元以上新开客户', '考核口径：当年新开立且存款余额达标对公户', 8, '户', 95.4, -1)
+      ]},
+      { group: '产品运用与节奏监测', items: [
+        metric('结贷比达标情况', '考核口径：各类存款活期日均 / 贷款日均（达标线 ≥ 13%）', .43, '个百分点', 99.2, -.01)
+      ]}
     ];
-    const row = DEMO_RANKS.manager[rowIndex];
+    const row = DEMO_RANKS.manager[idx] || DEMO_RANKS.manager[0];
+    const mgrItem = (name, caliber, actual, compVal, gapNum, unit) => {
+      const gStr = unit === '户'
+        ? `${gapNum > 0 ? '+' : gapNum < 0 ? '-' : ''}${Math.abs(Math.round(gapNum))}户`
+        : `${gapNum > 0 ? '+' : gapNum < 0 ? '-' : ''}${Math.abs(gapNum).toFixed(unit === '亿元' ? 2 : 1)}${unit}`;
+      return {
+        name, caliber, actual,
+        completion: `${compVal.toFixed(1)}%`,
+        compCls: compVal >= 100 ? 'up' : '',
+        gap: gStr,
+        gapCls: gapNum > 0 ? 'up' : gapNum < 0 ? 'down' : ''
+      };
+    };
     if (demoRankState.mode === 'points') return [
-      { group: POINT_LABELS.deposit, score: row.deposit, items: [{name:'一般性存款日均净增',actual:`+${(86*factor).toFixed(1)}万元`,completion:`${Math.max(65,104-rowIndex*2.2).toFixed(1)}%`,gap:`+${(1.8*factor).toFixed(1)}万元`},{name:'活期存款日均净增',actual:`+${(36*factor).toFixed(1)}万元`,completion:`${Math.max(65,96-rowIndex*2.4).toFixed(1)}%`,gap:`${(-.7*factor).toFixed(1)}万元`}] },
-      { group: POINT_LABELS.customer, score: row.customer, items: [{name:'当年新开发客户',actual:`${Math.max(1,8-rowIndex)}户`,completion:`${Math.max(65,108-rowIndex*2.5).toFixed(1)}%`,gap:`+${Math.max(0,2-rowIndex)}户`},{name:'净增对公有效户',actual:`${Math.max(1,5-rowIndex)}户`,completion:`${Math.max(65,94-rowIndex*2.2).toFixed(1)}%`,gap:`${(-1*factor).toFixed(1)}户`}] },
-      { group: POINT_LABELS.financing, score: row.financing, items: [{name:'净增对公纯贷款日均',actual:`+${(53*factor).toFixed(1)}万元`,completion:`${Math.max(65,101-rowIndex*2.8).toFixed(1)}%`,gap:`+${(1.2*factor).toFixed(1)}万元`}] },
-      { group: POINT_LABELS.achievement, score: row.achievement, items: [{name:'当季对公存款日均',actual:`${(1.16*factor).toFixed(2)}亿元`,completion:`${Math.max(65,116-rowIndex*2.3).toFixed(1)}%`,gap:`+${(.16*factor).toFixed(2)}亿元`}] }
+      { group: POINT_LABELS.deposit, score: row.deposit, items: [
+        mgrItem('一般性存款日均净增（考核折算）', '口径：全口径剔除/按系数折算融资客户、保证金及机构客户存款', `+${(86*factor).toFixed(1)}万元`, Math.max(65, 104 - idx * 2.1), +(1.8*factor).toFixed(1), '万元'),
+        mgrItem('对公本币活期类存款日均净增', '口径：活期、协定、通知存款日均较上年末增量', `+${(36*factor).toFixed(1)}万元`, Math.max(65, 96 - idx * 2.3), +(-.7*factor).toFixed(1), '万元')
+      ]},
+      { group: POINT_LABELS.customer, score: row.customer, items: [
+        mgrItem('当年新开发客户（非零日均）', '口径：当年新开户且存款日均非零（含机构客户分层计分）', `${Math.max(1, 9 - idx)}户`, Math.max(65, 108 - idx * 2.4), Math.max(0, 2 - idx), '户'),
+        mgrItem('净增对公有效户（≥10万元）', '口径：存款日均 ≥ 10万元有效户及 ≥ 3000万元大客户加权计分', `${Math.max(1, 6 - idx)}户`, Math.max(65, 94 - idx * 2.1), -1, '户')
+      ]},
+      { group: POINT_LABELS.financing, score: row.financing, items: [
+        mgrItem('净增对公纯贷款日均', '口径：考核期末对公纯贷款日均较2025年末基数净增', `+${(53*factor).toFixed(1)}万元`, Math.max(65, 101 - idx * 2.6), +(1.2*factor).toFixed(1), '万元')
+      ]},
+      { group: POINT_LABELS.achievement, score: row.achievement, items: [
+        mgrItem('当季对公存款日均达标奖', '口径：当季对公存款日均达到阶段目标线获得达标积分', `${(1.16*factor).toFixed(2)}亿元`, Math.max(65, 116 - idx * 2.2), +(.16*factor).toFixed(2), '亿元')
+      ]}
     ];
     return [
-      { group: '存款业务', items: [{name:'一般性存款日均净增',actual:`${(86*factor).toFixed(1)}万元`,completion:`${Math.max(65,102-rowIndex*2.4).toFixed(1)}%`,gap:`${(1.8*factor).toFixed(1)}万元`},{name:'活期存款日均净增',actual:`${(34*factor).toFixed(1)}万元`,completion:`${Math.max(65,96-rowIndex*2.1).toFixed(1)}%`,gap:`${(-.7*factor).toFixed(1)}万元`}] },
-      { group: '客户业务', items: [{name:'新开发客户',actual:`${Math.max(1,8-rowIndex)}户`,completion:`${Math.max(65,108-rowIndex*2.5).toFixed(1)}%`,gap:`${Math.max(0,2-rowIndex)}户`},{name:'净增对公有效户',actual:`${Math.max(1,5-rowIndex)}户`,completion:`${Math.max(65,94-rowIndex*2.2).toFixed(1)}%`,gap:`${(-1*factor).toFixed(1)}户`}] },
-      { group: '融资业务', items: [{name:'对公纯贷款日均净增',actual:`${(53*factor).toFixed(1)}万元`,completion:`${Math.max(65,101-rowIndex*2.8).toFixed(1)}%`,gap:`${(1.2*factor).toFixed(1)}万元`}] }
+      { group: '存款 KPI 考核', items: [
+        mgrItem('净增对公一般性存款日均增量', '口径：考核期末较2025年末对公一般性存款日均增量（万元）', `+${(86*factor).toFixed(1)}万元`, Math.max(65, 102 - idx * 2.3), +(1.8*factor).toFixed(1), '万元'),
+        mgrItem('净增对公活期存款日均增量', '口径：考核期末较2025年末对公活期存款日均增量（万元）', `+${(34*factor).toFixed(1)}万元`, Math.max(65, 96 - idx * 2.1), +(-.7*factor).toFixed(1), '万元')
+      ]},
+      { group: '客户 KPI 考核', items: [
+        mgrItem('新开发客户 & 基础客户（≥1万元）', '口径：存款非零日均新开户及日均 ≥ 1万元基础客户增量', `${Math.max(1, 9 - idx)}户`, Math.max(65, 108 - idx * 2.4), Math.max(0, 2 - idx), '户'),
+        mgrItem('净增对公有效户（≥10万元）', '口径：存款日均 ≥ 10万元对公有效户净增户数', `${Math.max(1, 6 - idx)}户`, Math.max(65, 94 - idx * 2.1), -1, '户')
+      ]},
+      { group: '融资 KPI 考核', items: [
+        mgrItem('对公贷款余额增量', '口径：考核期末较2025年末对公贷款余额增量（万元）', `+${(53*factor).toFixed(1)}万元`, Math.max(65, 101 - idx * 2.6), +(1.2*factor).toFixed(1), '万元')
+      ]}
     ];
   }
   function openMetricDetail(name) {
     const list = DEMO_RANKS[demoRankState.entity];
     const index = list.findIndex(r => r.name === name);
+    const row = list[Math.max(0, index)];
     const mode = currentRankMode().find(m => m.key === demoRankState.mode);
     const modeLabel = demoRankState.mode === 'points' ? POINT_LABELS[demoRankState.point] : mode.label;
-    $('metricDetailTitle').textContent = `${name} · 对公指标`;
-    $('metricDetailSubtitle').textContent = `${modeLabel} · 指标构成`;
-    $('metricDetailBody').innerHTML = detailItems(index).map(group => `<div class="metric-detail-group"><h4>${group.group}${group.score != null ? ` · ${group.score}分` : ''}</h4>${group.items.map(item=>`<div class="metric-detail-item"><b>${item.name}</b><div class="metric-detail-values"><div><span>完成数</span><strong>${item.actual}</strong></div><div><span>计划完成率</span><strong>${item.completion}</strong></div><div><span>距目标差距</span><strong>${item.gap}</strong></div></div></div>`).join('')}</div>`).join('');
+    const periodTxt = $('rankPeriodHint') ? $('rankPeriodHint').textContent : '2026年12月';
+    $('metricDetailTitle').textContent = `${name} · 考核指标构成`;
+    $('metricDetailSubtitle').textContent = `${periodTxt} · ${modeLabel} · 指标构成`;
+    const pointsSummaryHtml = (demoRankState.entity === 'manager' && demoRankState.mode === 'points')
+      ? `<div class="points-breakdown">
+          <div class="pb-card"><span>存款积分</span><strong>${row.deposit}</strong></div>
+          <div class="pb-card"><span>客户开发</span><strong>${row.customer}</strong></div>
+          <div class="pb-card"><span>融资积分</span><strong>${row.financing}</strong></div>
+          <div class="pb-card"><span>达标积分</span><strong>${row.achievement}</strong></div>
+        </div>`
+      : '';
+    $('metricDetailBody').innerHTML = pointsSummaryHtml + detailItems(index).map(group => `<div class="metric-detail-group"><h4><span>${group.group}</span>${group.score != null ? `<span>${group.score} 分</span>` : ''}</h4>${group.items.map(item=>`<div class="metric-detail-item"><b>${item.name}</b>${item.caliber ? `<div class="metric-caliber">${item.caliber}</div>` : ''}<div class="metric-detail-values"><div><span>完成数</span><strong>${item.actual}</strong></div><div><span>计划完成率</span><strong class="${item.compCls || ''}">${item.completion}</strong></div><div><span>距目标差距</span><strong class="${item.gapCls || ''}">${item.gap}</strong></div></div></div>`).join('')}</div>`).join('');
     $('metricDetailBackdrop').classList.remove('hide');
     $('metricDetailBackdrop').classList.add('show');
     $('metricDetail').classList.add('show');
@@ -3413,15 +4339,41 @@
     $('metricDetailBackdrop').classList.add('hide');
     $('metricDetailBackdrop').classList.remove('show');
     $('metricDetail').classList.remove('show');
+    $('metricDetail').style.transform = '';
     $('metricDetail').setAttribute('aria-hidden','true');
     lockBody(false);
   }
+  function openRuleSheet() {
+    $('ruleBackdrop').classList.remove('hide');
+    $('ruleBackdrop').classList.add('show');
+    $('ruleSheet').classList.add('show');
+    $('ruleSheet').setAttribute('aria-hidden','false');
+    lockBody(true);
+  }
+  function closeRuleSheet() {
+    $('ruleBackdrop').classList.add('hide');
+    $('ruleBackdrop').classList.remove('show');
+    $('ruleSheet').classList.remove('show');
+    $('ruleSheet').style.transform = '';
+    $('ruleSheet').setAttribute('aria-hidden','true');
+    lockBody(false);
+  }
   $('demoEntitySeg').addEventListener('click', e => { const b=e.target.closest('[data-entity]'); if(!b)return; demoRankState.entity=b.dataset.entity; demoRankState.mode=b.dataset.entity==='institution'?'overall':'points'; renderDemoRank(); });
+  $('demoTrackSeg').addEventListener('click', e => { const b=e.target.closest('[data-track]'); if(!b)return; demoRankState.track=b.dataset.track; renderDemoRank(); });
   $('demoMetricSeg').addEventListener('click', e => { const b=e.target.closest('[data-mode]'); if(!b)return; demoRankState.mode=b.dataset.mode; renderDemoRank(); });
   $('demoPointsSeg').addEventListener('click', e => { const b=e.target.closest('[data-point]'); if(!b)return; demoRankState.point=b.dataset.point; renderDemoRank(); });
   $('demoRankRows').addEventListener('click', e => { const b=e.target.closest('[data-score-name]'); if(b)openMetricDetail(b.dataset.scoreName); });
+  $('demoRankRows').addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const b = e.target.closest('[data-score-name]');
+      if (b) { e.preventDefault(); openMetricDetail(b.dataset.scoreName); }
+    }
+  });
   $('metricDetailClose').addEventListener('click', closeMetricDetail);
   $('metricDetailBackdrop').addEventListener('click', closeMetricDetail);
+  $('openRuleBtn').addEventListener('click', openRuleSheet);
+  $('ruleClose').addEventListener('click', closeRuleSheet);
+  $('ruleBackdrop').addEventListener('click', closeRuleSheet);
 
   /* ── 事件绑定 ── */
   $('topTabs').addEventListener('click', (e) => {
@@ -3482,16 +4434,60 @@
     $('krBody').scrollTop = 0;
   });
 
+  $('krBranchSelect').addEventListener('change', (e) => {
+    state.krBranch = e.target.value;
+    renderKr();
+    toast(state.krBranch === 'all' ? '已切换至全行汇总' : `已切换至 ${state.krBranch}`);
+  });
+
+  $('krDatePicker').addEventListener('change', (e) => {
+    const v = e.target.value;
+    if (!v) return;
+    state.krDate = v;
+    const base = new Date('2026-12-02');
+    const d = new Date(v);
+    if (!isNaN(d.getTime())) {
+      const months = (base.getFullYear() - d.getFullYear()) * 12 + (base.getMonth() - d.getMonth());
+      state.krDateFactor = Math.max(0.72, 1 - Math.max(0, months) * 0.012);
+    }
+    renderKr();
+    toast(`开门红数据日期已切换为 ${v}`);
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeAllSheets();
       closeKr();
       closeMetricDetail();
+      closeRuleSheet();
     }
   });
 
+  function bindCustomSheetSwipe(sheetEl, handleEl, closeFn) {
+    let startY = 0, deltaY = 0, dragging = false;
+    handleEl.addEventListener('touchstart', (e) => {
+      if (!sheetEl.classList.contains('show')) return;
+      startY = e.touches[0].clientY; deltaY = 0; dragging = true;
+      sheetEl.classList.add('dragging');
+    }, { passive: true });
+    handleEl.addEventListener('touchmove', (e) => {
+      if (!dragging) return;
+      deltaY = Math.max(0, e.touches[0].clientY - startY);
+      if (deltaY > 0) { e.preventDefault(); sheetEl.style.transform = `translate(-50%, ${deltaY}px)`; }
+    }, { passive: false });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false; sheetEl.classList.remove('dragging');
+      if (deltaY > 80) closeFn(); else sheetEl.style.transform = '';
+    };
+    handleEl.addEventListener('touchend', end, { passive: true });
+    handleEl.addEventListener('touchcancel', end, { passive: true });
+  }
+
   bindSwipeToClose($('sheet'), $('sheetDrag'));
   bindSwipeToClose($('reportSheet'), $('repDrag'));
+  bindCustomSheetSwipe($('metricDetail'), $('metricDetailDrag'), closeMetricDetail);
+  bindCustomSheetSwipe($('ruleSheet'), $('ruleDrag'), closeRuleSheet);
 
   /* ── 初始化渲染 ── */
   renderReports();
