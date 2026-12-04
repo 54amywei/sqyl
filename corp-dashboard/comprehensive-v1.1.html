@@ -203,7 +203,7 @@
     box-shadow: 0 3px 10px rgba(12, 34, 92, 0.22);
   }
 
-  /* ── 主内容区与元信息行（数据日期 + 实时同步中） ── */
+  /* ── 主内容区与元信息行（数据日期 + T-1 状态） ── */
   .main-wrap {
     padding: 12px 12px calc(var(--safe-bottom) + 28px);
   }
@@ -259,7 +259,7 @@
     width: 100%;
     height: 100%;
     opacity: 0;
-    font-size: 16px; /* 强制 >=16px 彻底避免 iOS Safari 聚焦缩放 */
+    font-size: 16px;
     cursor: pointer;
     z-index: 2;
   }
@@ -353,7 +353,7 @@
   }
 
   /* ═══════════════════════════════════════════════
-     开门红战报入口横幅
+     开门红战报入口横幅（2027 丁未羊年 · 三阳开泰）
      ═══════════════════════════════════════════════ */
   .kr-banner {
     position: relative;
@@ -460,7 +460,7 @@
   }
 
   /* ═══════════════════════════════════════════════
-     核心指标卡（360px 窄屏零换行零截断）+ 实时全宽横幅
+     核心指标卡 + 实时全宽横幅
      ═══════════════════════════════════════════════ */
   .grid2 {
     display: grid;
@@ -924,7 +924,6 @@
     box-shadow: 0 8px 18px rgba(14, 165, 160, 0.28), inset 0 1px 1.5px rgba(255, 255, 255, 0.52);
   }
 
-  /* 实时图标右上角呼吸绿点“实时”微标 */
   .live-chip {
     position: absolute;
     top: -6px;
@@ -965,7 +964,6 @@
     word-break: break-word;
   }
 
-  /* 专题战报横版高亮卡片 */
   .kr-rep-banner {
     width: 100%;
     display: flex;
@@ -1036,13 +1034,8 @@
     line-height: 1.35;
   }
 
-  #chartSection .chart-hd h3 {
-    flex: 1 1 100%;
-  }
-
-  #chartSection .chart-legend {
-    margin-left: auto;
-  }
+  #chartSection .chart-hd h3 { flex: 1 1 100%; }
+  #chartSection .chart-legend { margin-left: auto; }
 
   .chart-legend {
     display: flex;
@@ -1065,17 +1058,8 @@
     display: inline-block;
   }
 
-  .chart-box {
-    position: relative;
-    width: 100%;
-  }
-
-  .chart-box svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    user-select: none;
-  }
+  .chart-box { position: relative; width: 100%; }
+  .chart-box svg { display: block; width: 100%; height: auto; user-select: none; }
 
   .chart-tooltip {
     position: absolute;
@@ -1120,7 +1104,7 @@
   /* ═══════════════════════════════════════════════
      多维度排名表
      ═══════════════════════════════════════════════ */
-  .rank-panel { padding: 13px; }
+  .rank-panel { padding: 13px; overflow: hidden; }
   .seg {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1181,41 +1165,16 @@
     width: 100%;
     border-collapse: collapse;
     font-variant-numeric: tabular-nums;
+    table-layout: fixed;
   }
-
-  .rtable th {
-    font-size: 11px;
-    color: var(--muted);
-    font-weight: 500;
-    text-align: right;
-    padding: 8px 3px;
-    border-bottom: 1px solid #e8edf7;
-    white-space: nowrap;
-  }
-
-  .rtable th:first-child, .rtable td:first-child { text-align: center; width: 34px; }
-  .rtable th:nth-child(2), .rtable td:nth-child(2) { text-align: left; }
-  .rtable th.sortable { cursor: pointer; }
-  .rtable th.sortable:active { color: var(--blue-700); }
-
-  .rtable tbody tr {
-    cursor: pointer;
-    transition: background 0.14s ease;
-  }
-
+  .rtable thead { display: none; }
+  .rtable tbody tr { cursor: pointer; transition: background 0.14s ease; }
   .rtable tbody tr:active { background: #f2f6ff; }
-
   .rtable td {
     font-size: 12.5px;
-    text-align: right;
-    padding: 11px 3px;
     border-bottom: 1px solid #f1f4fa;
-    white-space: nowrap;
   }
-
   .rtable tbody tr:last-child td { border-bottom: 0; }
-  .rtable .nm { font-weight: 600; color: #1e2948; }
-  .rtable .val-col { font-weight: 600; color: #1e2948; }
 
   .rank-mobile-card { display: grid; gap: 9px; padding: 10px 2px; white-space: normal; }
   .rank-mobile-main { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 8px; text-align: left; }
@@ -1227,11 +1186,7 @@
   .rank-mobile-metrics b { color: var(--text); font-size: 10.5px; }
   .rank-mobile-metrics b.up { color: var(--up); }
   .rank-mobile-metrics b.down { color: var(--down); }
-  .rank-mobile-row td { padding: 0 4px; }
-  .rank-panel { overflow: hidden; }
-  .rtable thead { display: none; }
-  .rtable { table-layout: fixed; }
-  .rank-mobile-row td[colspan] { width: 100%; }
+  .rank-mobile-row td { padding: 0 4px; width: 100%; }
 
   .rank-badge {
     display: inline-grid;
@@ -1248,20 +1203,6 @@
   .rank-badge.r1 { background: linear-gradient(135deg, #ffe27a, #f2b426); color: #704400; }
   .rank-badge.r2 { background: linear-gradient(135deg, #e5ecf7, #b9c7df); color: #41506b; }
   .rank-badge.r3 { background: linear-gradient(135deg, #f6cfa8, #d99359); color: #6b350c; }
-
-  .pct-pill {
-    display: inline-block;
-    min-width: 52px;
-    text-align: center;
-    padding: 2px 6px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .pct-pill.up { background: #fff0f0; }
-  .pct-pill.down { background: #e8f8f1; }
-  .pct-pill.flat { background: #f2f4f9; }
 
   .rank-foot {
     padding-top: 10px;
@@ -1282,7 +1223,6 @@
     align-items: center;
     justify-content: center;
   }
-
   .drill-btn:active { transform: scale(0.96); }
 
   /* ═══════════════════════════════════════════════
@@ -1526,7 +1466,7 @@
   }
   .subrow-r { font-size: 13px; font-weight: 700; color: var(--text); flex-shrink: 0; }
 
-  /* ── 首列冻结横向滚动表格 + 右侧渐变滑动提示阴影 ── */
+  /* ── 首列冻结横向滚动表格 ── */
   .rep-meta {
     display: flex;
     flex-wrap: wrap;
@@ -1616,7 +1556,7 @@
   }
 
   /* ═══════════════════════════════════════════════
-     开门红全屏战报（2026丙午马年 · 万马奔腾 · 赛马争先）
+     开门红全屏战报（2027 丁未羊年 · 三阳开泰 · 领羊争先）
      ═══════════════════════════════════════════════ */
   .kr-modal {
     position: fixed;
@@ -1798,7 +1738,7 @@
       linear-gradient(180deg, #c62833 0%, #a51822 100%);
   }
 
-  /* 2026丙午马年 · 万马奔腾 红金主视觉头图 */
+  /* 2027丁未羊年 · 三阳开泰 红金主视觉头图 */
   .kr-hero-banner {
     position: relative;
     border-radius: 16px;
@@ -1832,15 +1772,8 @@
     opacity: 0.92;
   }
 
-  .kr-hero-banner.collapsed {
-    padding: 9px 12px;
-  }
-
-  .kr-hero-banner.collapsed .kr-hero-art {
-    width: 96px;
-    height: 44px;
-    opacity: 0.55;
-  }
+  .kr-hero-banner.collapsed { padding: 9px 12px; }
+  .kr-hero-banner.collapsed .kr-hero-art { width: 96px; height: 44px; opacity: 0.55; }
 
   .kr-hero-row {
     position: relative;
@@ -1850,10 +1783,7 @@
     justify-content: space-between;
     gap: 8px;
   }
-
-  .kr-hero-banner.collapsed .kr-hero-row {
-    align-items: center;
-  }
+  .kr-hero-banner.collapsed .kr-hero-row { align-items: center; }
 
   .kr-hero-kicker {
     display: inline-flex;
@@ -1880,10 +1810,7 @@
     filter: drop-shadow(0 2px 4px rgba(96, 6, 12, 0.45));
   }
 
-  .kr-hero-banner.collapsed .kr-hero-title {
-    font-size: 14px;
-    letter-spacing: 0.5px;
-  }
+  .kr-hero-banner.collapsed .kr-hero-title { font-size: 14px; letter-spacing: 0.5px; }
 
   .kr-hero-sub {
     font-size: 11px;
@@ -1892,13 +1819,7 @@
     font-weight: 500;
   }
 
-  .kr-hero-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 8px;
-  }
-
+  .kr-hero-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
   .kr-hero-tag {
     font-size: 9.5px;
     font-weight: 700;
@@ -1921,7 +1842,6 @@
     font-size: 10.5px;
     font-weight: 600;
   }
-
   .kr-hero-toggle:active { background: rgba(88, 6, 14, 0.52); }
 
   /* 浅色清爽看板指标区 */
@@ -1961,11 +1881,7 @@
     border: 1px solid #f8cfc7;
   }
 
-  .kr-board-unit {
-    font-size: 11px;
-    color: #7c87a0;
-    white-space: nowrap;
-  }
+  .kr-board-unit { font-size: 11px; color: #7c87a0; white-space: nowrap; }
 
   .kr-kpi-grid {
     display: grid;
@@ -2055,26 +1971,11 @@
     white-space: nowrap;
   }
 
-  .kr-delta-lb {
-    color: #7e89a2;
-    text-align: left;
-  }
+  .kr-delta-lb { color: #7e89a2; text-align: left; }
+  .kr-delta-abs { text-align: right; font-weight: 700; padding-right: 4px; overflow: hidden; text-overflow: ellipsis; }
+  .kr-delta-pct { text-align: right; font-weight: 700; min-width: 38px; }
 
-  .kr-delta-abs {
-    text-align: right;
-    font-weight: 700;
-    padding-right: 4px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .kr-delta-pct {
-    text-align: right;
-    font-weight: 700;
-    min-width: 38px;
-  }
-
-  /* 万马奔腾 · 机构赛马争先榜卡片 */
+  /* 三阳开泰 · 机构领羊争先榜卡片 */
   .kr-race-card {
     margin-top: 11px;
     background: #ffffff;
@@ -2138,10 +2039,7 @@
     font-weight: 700;
   }
 
-  .kr-race-list {
-    display: grid;
-    gap: 7px;
-  }
+  .kr-race-list { display: grid; gap: 7px; }
 
   .kr-race-item {
     display: grid;
@@ -2156,15 +2054,8 @@
     transition: transform 0.14s ease, background 0.14s ease;
   }
 
-  .kr-race-item:active {
-    transform: scale(0.985);
-    background: #fff0ec;
-  }
-
-  .kr-race-item.is-active {
-    background: #fff1eb;
-    border-color: #e89b8e;
-  }
+  .kr-race-item:active { transform: scale(0.985); background: #fff0ec; }
+  .kr-race-item.is-active { background: #fff1eb; border-color: #e89b8e; }
 
   .kr-race-rank {
     display: inline-grid;
@@ -2203,7 +2094,7 @@
     background: linear-gradient(90deg, #f59e0b 0%, #e54938 65%, #b91624 100%);
   }
 
-  .kr-race-horse {
+  .kr-race-badge {
     position: absolute;
     right: -7px;
     top: 50%;
@@ -2227,7 +2118,6 @@
     white-space: nowrap;
   }
 
-  /* 战报表页顶部马年争先条 */
   .kr-table-ribbon {
     display: flex;
     align-items: center;
@@ -2278,10 +2168,7 @@
     z-index: 5;
   }
 
-  .kr-scroll {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
+  .kr-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
   .kr-table {
     border-collapse: separate;
@@ -2331,10 +2218,7 @@
   .kr-tbl-rank.r2 { background: #e5ecf7; color: #364560; }
   .kr-tbl-rank.r3 { background: #f6cfa8; color: #6b350c; }
 
-  .kr-table tbody tr.kr-row-selected td {
-    background: #d93829;
-  }
-
+  .kr-table tbody tr.kr-row-selected td { background: #d93829; }
   .kr-table tbody tr.kr-row-selected td:first-child {
     background: #c4281b;
     color: #ffe484;
@@ -2348,11 +2232,7 @@
     border-top: 1.5px solid rgba(255, 215, 106, 0.55);
     border-bottom: 0;
   }
-
-  .kr-table tfoot tr.kr-total-row td:first-child {
-    background: #6c0c14;
-    color: #ffd76a;
-  }
+  .kr-table tfoot tr.kr-total-row td:first-child { background: #6c0c14; color: #ffd76a; }
 
   .yellow { background: #ffd85e !important; color: #752a00 !important; font-weight: 700 !important; }
   .green { background: #199b66 !important; color: #ffffff !important; font-weight: 700 !important; }
@@ -2402,9 +2282,6 @@
     .top-tabs { width: 100%; min-width: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .top-tab { min-width: 0; padding-left: 1px; padding-right: 1px; font-size: 11px; }
     #comprehensiveSection .card-panel { min-width: 0; overflow: hidden; }
-    #demoRankRows .rank-mobile-card { min-width: 0; }
-    #demoRankRows .rank-mobile-card strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #demoRankRows .rank-mobile-card b { flex: none; font-size: 12px !important; }
   }
 
   #demoEntitySeg{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2462,12 +2339,11 @@
   .rule-card p,.rule-card li{margin:4px 0;font-size:11.5px;color:#425070;line-height:1.55}
   .rule-card ul{margin:4px 0 0;padding-left:16px}
   @media(max-width:519px){.rank-change-head,.rank-change-row{grid-template-columns:minmax(0,1fr) repeat(3,minmax(50px,58px));gap:3px}.rank-ident strong{font-size:12px}.rank-score{font-size:12px}.metric-detail{max-width:100%}}
-
 </style>
 </head>
 <body>
 <div class="app-shell">
-  <!-- 顶部粘性金融导航栏（居中标题 + 5页签胶囊切换） -->
+  <!-- 顶部粘性金融导航栏 -->
   <header class="topbar">
     <div class="top-row">
       <div class="brand">
@@ -2504,6 +2380,7 @@
       </div>
     </div>
 
+    <!-- 排名频道 -->
     <section class="section hide" id="comprehensiveSection">
       <div class="section-hd">
         <h2>月度考核排名</h2>
@@ -2581,16 +2458,13 @@
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════
-         报表中心（4大分组卡片 + 12枚独立双色微立体图标）
-         ═══════════════════════════════════════════ -->
+    <!-- 报表中心 -->
     <section class="section hide" id="reportSection">
       <div class="section-hd">
         <h2>报表中心</h2>
         <span class="hint">点击图标查看明细 ›</span>
       </div>
 
-      <!-- 1. 专题战报（横版高亮卡片） -->
       <div class="rep-card">
         <div class="rep-card-hd">
           <div class="rep-card-title">
@@ -2607,17 +2481,16 @@
               <path d="M17 5.5h2.5A1.5 1.5 0 0 1 21 7v1a3.5 3.5 0 0 1-3.5 3.5H17" stroke="#fff" stroke-width="1.65" stroke-linecap="round"/>
               <path d="M12 14v4M8.5 20h7M9.5 18h5" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/>
             </svg>
-            <span class="hot-corner">HOT</span>
+            <span class="hot-corner">2027</span>
           </span>
           <span class="kr-rep-info">
-            <b>对公开门红 · 8 项核心指标</b>
-            <span>存款 / 客户 / 资产 / 结构四张战报直达</span>
+            <b>2027 对公开门红 · 三阳开泰</b>
+            <span>8 项核心指标 · 存款 / 客户 / 资产 / 结构战报</span>
           </span>
           <span style="color:#cf2334;font-size:20px;font-weight:700">›</span>
         </button>
       </div>
 
-      <!-- 2. 存款模块（5项，宝石蓝微立体图标） -->
       <div class="rep-card">
         <div class="rep-card-hd">
           <div class="rep-card-title">
@@ -2629,7 +2502,6 @@
         <div class="rep-grid" id="repDeposit"></div>
       </div>
 
-      <!-- 3. 客户模块（3项，雅致靛紫微立体图标） -->
       <div class="rep-card">
         <div class="rep-card-hd">
           <div class="rep-card-title">
@@ -2641,7 +2513,6 @@
         <div class="rep-grid" id="repCustomer"></div>
       </div>
 
-      <!-- 4. 业务主题（3项，翡翠青微立体图标） -->
       <div class="rep-card">
         <div class="rep-card-hd">
           <div class="rep-card-title">
@@ -2654,18 +2525,23 @@
       </div>
     </section>
 
-    <!-- 开门红战报入口横幅（2026马年 · 万马奔腾主题） -->
+    <!-- 开门红战报入口横幅（2027 丁未羊年 · 三阳开泰主题） -->
     <div id="krEntryWrap">
       <button type="button" class="kr-banner" id="krEntry">
         <span class="kr-ico-badge" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none">
-            <path d="M5 23c2.5-3.5 5.2-5 8.5-5.3l2.2-4.2-2.8-1.5c1.5-2.6 4.2-4.4 7.3-4.6l2.8-2.2.8 2.8c1.6.9 2.7 2.4 3 4.3l-2.6 1.5-1.4-.6-1.8 3.6c1.8 1.6 3.1 3.8 3.6 6.2h-3.1c-.5-1.8-1.5-3.3-2.9-4.3l-2.3 4.3h-3.2l1.8-4.5c-2.3.3-4.3 1.6-6.2 4.5H5Z" fill="#ffeaad"/>
-            <path d="M3 14.5h5M2 18.5h4.5" stroke="#ffd86b" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- 祥羊双角与三阳日轮意象 -->
+            <circle cx="16" cy="9" r="3.5" fill="#fff3b0"/>
+            <path d="M9.5 14.5c-2.8-1-4.5-3.4-3.8-5.8.6-2 2.8-3 4.8-2 1.5.8 2 2.4 1.3 3.6M22.5 14.5c2.8-1 4.5-3.4 3.8-5.8-.6-2-2.8-3-4.8-2-1.5.8-2 2.4-1.3 3.6" stroke="#ffeaad" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10.5 14.5h11l-1.5 9.5c-.3 1.8-1.9 3-4 3s-3.7-1.2-4-3l-1.5-9.5Z" fill="#ffeaad"/>
+            <circle cx="13.5" cy="18.5" r="1.1" fill="#9b101d"/>
+            <circle cx="18.5" cy="18.5" r="1.1" fill="#9b101d"/>
+            <path d="M14.5 22.5c1 .8 2 .8 3 0" stroke="#9b101d" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
         </span>
         <span class="kr-banner-txt">
-          <b>2026 对公开门红战报</b>
-          <span>万马奔腾 · 策马争先 · 8 项核心指标直达</span>
+          <b>2027 对公开门红战报</b>
+          <span>三阳开泰 · 领羊争先 · 8 项核心指标直达</span>
         </span>
         <span class="hot-pill">争先</span>
         <span class="kr-arrow">›</span>
@@ -2772,7 +2648,7 @@
 <!-- 遮罩层 -->
 <div class="backdrop" id="backdrop"></div>
 
-<!-- 5级逐级下钻抽屉（支持手势下拉关闭） -->
+<!-- 5级逐级下钻抽屉 -->
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-drag-area" id="sheetDrag">
     <div class="sheet-grab"></div>
@@ -2802,7 +2678,7 @@
   </div>
 </div>
 
-<!-- 报表明细抽屉（支持手势下拉关闭 + 首列冻结横向滚动） -->
+<!-- 报表明细抽屉 -->
 <div class="sheet" id="reportSheet" role="dialog" aria-modal="true" aria-labelledby="repTitle">
   <div class="sheet-drag-area" id="repDrag">
     <div class="sheet-grab"></div>
@@ -2829,11 +2705,11 @@
   </div>
 </div>
 
-<!-- 开门红全屏战报（机构/日期筛选 + 5子页签 + 首列冻结表格与合计行） -->
-<div class="kr-modal" id="kr" role="dialog" aria-modal="true" aria-label="开门红对公战报">
+<!-- 开门红全屏战报（2027 丁未羊年 · 三阳开泰） -->
+<div class="kr-modal" id="kr" role="dialog" aria-modal="true" aria-label="2027 对公开门红战报">
   <div class="kr-top">
     <button type="button" id="krClose" class="kr-close-btn" aria-label="关闭战报">×</button>
-    <span style="font-size:15px;font-weight:700;letter-spacing:.4px">对公开门红</span>
+    <span style="font-size:15px;font-weight:700;letter-spacing:.4px">2027 对公开门红</span>
     <span style="width:40px"></span>
   </div>
   <div class="kr-filter-bar">
@@ -2844,12 +2720,12 @@
     <div class="kr-date-box">
       <span>数据日期</span>
       <div class="kr-date-pill" role="button" aria-label="选择战报日期">
-        <span class="tabular" id="krDateDisplay">2026-12-02</span>
+        <span class="tabular" id="krDateDisplay">2027-01-15</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="4.5" width="18" height="16.5" rx="2.5"></rect>
           <path d="M16 2.5v4M8 2.5v4M3 10h18"></path>
         </svg>
-        <input type="date" id="krDatePicker" class="date-native" value="2026-12-02" aria-label="切换开门红数据日期">
+        <input type="date" id="krDatePicker" class="date-native" value="2027-01-15" aria-label="切换开门红数据日期">
       </div>
     </div>
   </div>
@@ -2872,9 +2748,6 @@
 
   const $ = (id) => document.getElementById(id);
 
-  /* ═══════════════════════════════════════════════
-     八、纯 JS 顶部页签状态切换（零 #hash 污染）
-     ═══════════════════════════════════════════════ */
   const TIME = {
     today: { label: '今日', date: '2026-12-02', factor: 1, axis: ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00'] },
     month: { label: '本月', date: '2026-12-02', factor: 1.024, axis: ['1日', '5日', '10日', '15日', '20日', '25日'] },
@@ -2919,11 +2792,6 @@
     { n: '公司营销七部', w: 0.035, completion: 0.87 }, { n: '零售营销三部', w: 0.028, completion: 0.71 }
   ];
 
-  const OFFICES = [
-    { n: '公司金融部', w: 0.26 }, { n: '机构业务部', w: 0.22 }, { n: '普惠金融部', w: 0.19 },
-    { n: '交易银行部', w: 0.17 }, { n: '综合管理部', w: 0.16 }
-  ];
-
   const MANAGERS = [
     { n: '张晨', w: 0.18 }, { n: '李悦', w: 0.16 }, { n: '王凯', w: 0.145 }, { n: '刘敏', w: 0.13 },
     { n: '赵宁', w: 0.12 }, { n: '孙浩', w: 0.10 }, { n: '周颖', w: 0.09 }, { n: '陈静', w: 0.075 }
@@ -2954,7 +2822,7 @@
     sort: 'ytd',
     kr: 'kpi',
     krBranch: 'all',
-    krDate: '2026-12-02',
+    krDate: '2027-01-15',
     krDateFactor: 1,
     krBannerCollapsed: false,
     krRaceDim: 'overall',
@@ -2964,11 +2832,9 @@
     activeChartIdx: -1
   };
 
-  /* ── 格式化与公共工具 ── */
   const fmt = (v, m) => (m.unit === '户' ? Math.round(v).toLocaleString('zh-CN') : v.toFixed(2));
   const dir = (v) => (v > 0 ? 'up' : v < 0 ? 'down' : 'flat');
   const arrow = (v) => (v > 0 ? '▲' : v < 0 ? '▼' : '');
-  const signed = (v, m) => (v > 0 ? '+' : v < 0 ? '-' : '') + fmt(Math.abs(v), m);
   const s2 = (v) => (v > 0 ? '+' : '') + v.toFixed(2);
   const metricValue = (key) => M[key].base * state.dateFactor;
 
@@ -2995,9 +2861,6 @@
     }).join('');
   }
 
-  /* ═══════════════════════════════════════════════
-     二、核心指标卡 + 实时存款全宽动态横幅
-     ═══════════════════════════════════════════════ */
   function sparkSVG(vals) {
     const min = Math.min(...vals) - 0.25;
     const max = Math.max(...vals) + 0.25;
@@ -3122,9 +2985,7 @@
 
   function refreshRT(manual) {
     const icon = $('rtRefreshIcon');
-    if (manual && icon) {
-      icon.classList.add('spin-anim');
-    }
+    if (manual && icon) icon.classList.add('spin-anim');
     setTimeout(() => {
       const jitter = (Math.random() - 0.43) * 0.24;
       state.realtime = Math.max(480, state.realtime + jitter);
@@ -3143,9 +3004,6 @@
     }, manual ? 520 : 0);
   }
 
-  /* ═══════════════════════════════════════════════
-     三、交互式趋势图（点击柱体弹出精确 Tooltip）
-     ═══════════════════════════════════════════════ */
   function relatedMetricKey(key) {
     return ({ depositBal: 'depositAvg', depositAvg: 'depositBal', loanBal: 'loanAvg', loanAvg: 'loanBal' })[key] || null;
   }
@@ -3287,9 +3145,6 @@
     });
   }
 
-  /* ═══════════════════════════════════════════════
-     四、多维度机构 / 员工排名表
-     ═══════════════════════════════════════════════ */
   const DIM_LABEL = { institution: '机构', backoffice: '中后台', manager: '客户经理' };
   const dimList = (d) => d === 'manager' ? MANAGERS : d === 'backoffice' ? BACK_OFFICES : INSTITUTIONS;
 
@@ -3348,9 +3203,6 @@
     });
   }
 
-  /* ═══════════════════════════════════════════════
-     五、5级逐级下钻抽屉 & 手势下拉关闭
-     ═══════════════════════════════════════════════ */
   const LEVEL_NAME = ['全行数', '机构数（部门）', '员工', '客户', '账户'];
   const CUSTOMERS = [
     { n: '哈尔滨宏远粮油有限公司', w: 0.45, acc: 2 },
@@ -3468,111 +3320,39 @@
     if (!$('kr').classList.contains('show')) lockBody(false);
   }
 
-  /* 抽屉头部手势下拉关闭（下拉 > 80px 平滑关闭） */
   function bindSwipeToClose(sheetEl, handleEl) {
-    let startY = 0;
-    let deltaY = 0;
-    let dragging = false;
-
+    let startY = 0, deltaY = 0, dragging = false;
     handleEl.addEventListener('touchstart', (e) => {
       if (!sheetEl.classList.contains('show')) return;
-      startY = e.touches[0].clientY;
-      deltaY = 0;
-      dragging = true;
+      startY = e.touches[0].clientY; deltaY = 0; dragging = true;
       sheetEl.classList.add('dragging');
     }, { passive: true });
-
     handleEl.addEventListener('touchmove', (e) => {
       if (!dragging) return;
       deltaY = Math.max(0, e.touches[0].clientY - startY);
-      if (deltaY > 0) {
-        e.preventDefault();
-        sheetEl.style.transform = `translate(-50%, ${deltaY}px)`;
-      }
+      if (deltaY > 0) { e.preventDefault(); sheetEl.style.transform = `translate(-50%, ${deltaY}px)`; }
     }, { passive: false });
-
     const finishDrag = () => {
       if (!dragging) return;
-      dragging = false;
-      sheetEl.classList.remove('dragging');
-      if (deltaY > 80) {
-        closeAllSheets();
-      } else {
-        sheetEl.style.transform = '';
-      }
+      dragging = false; sheetEl.classList.remove('dragging');
+      if (deltaY > 80) closeAllSheets(); else sheetEl.style.transform = '';
     };
-
     handleEl.addEventListener('touchend', finishDrag, { passive: true });
     handleEl.addEventListener('touchcancel', finishDrag, { passive: true });
   }
 
-  /* ═══════════════════════════════════════════════
-     六、报表中心：11枚独立双色 SVG 图标（含专题共12枚）
-     ═══════════════════════════════════════════════ */
   const DUOTONE_ICONS = {
-    realtimeClock: `<svg viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12.5" r="8.2" fill="rgba(255,255,255,0.24)" stroke="#fff" stroke-width="1.7"/>
-      <path d="M12 8.2V12.5L15 14.3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M9.5 2.5h5M12 2.5v1.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
-    </svg>`,
-    bankGrowth: `<svg viewBox="0 0 24 24" fill="none">
-      <path d="M3.5 9.2 12 4l8.5 5.2H3.5Z" fill="rgba(255,255,255,0.3)" stroke="#fff" stroke-width="1.65" stroke-linejoin="round"/>
-      <rect x="5.5" y="13.5" width="2.4" height="5.5" rx="0.8" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-width="1.3"/>
-      <rect x="10.8" y="11.5" width="2.4" height="7.5" rx="0.8" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-width="1.3"/>
-      <rect x="16.1" y="9.8" width="2.4" height="9.2" rx="0.8" fill="rgba(255,255,255,0.45)" stroke="#fff" stroke-width="1.3"/>
-      <path d="M3 20.5h18" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/>
-    </svg>`,
-    managerCoin: `<svg viewBox="0 0 24 24" fill="none">
-      <circle cx="9.2" cy="7.8" r="3.2" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.65"/>
-      <path d="M3.5 19.2c0-3 2.5-5.2 5.7-5.2 1.2 0 2.3.3 3.2.9" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
-      <circle cx="17.2" cy="15.8" r="4.3" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.6"/>
-      <path d="M15.8 14.3 17.2 15.8l1.4-1.5M15.7 16.5h3M17.2 15.8v2.2" stroke="#fff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>`,
-    currentWave: `<svg viewBox="0 0 24 24" fill="none">
-      <rect x="3.5" y="6" width="17" height="12.5" rx="3" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="1.7"/>
-      <path d="M3.5 11.8c2.2-1.4 4.2-1.4 6.2 0s4 1.4 6.2 0c1.4-.9 2.9-1.2 4.6-.7" stroke="#fff" stroke-width="1.65" stroke-linecap="round"/>
-      <path d="M14.5 14.5h3.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
-      <circle cx="8" cy="9" r="1" fill="#fff"/>
-    </svg>`,
-    managerBolt: `<svg viewBox="0 0 24 24" fill="none">
-      <circle cx="9" cy="7.8" r="3.2" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.65"/>
-      <path d="M3.5 19.5c0-3 2.4-5.2 5.5-5.2 1.1 0 2.1.3 3 .8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
-      <path d="M17.8 9.2 14 14.8h3.1l-.8 4.8 4.2-6h-3.1l.4-4.4Z" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-width="1.45" stroke-linejoin="round"/>
-    </svg>`,
-    shieldCheck: `<svg viewBox="0 0 24 24" fill="none">
-      <path d="M12 3.2 4.8 6.2v5.4c0 4.6 3 8.1 7.2 9.4 4.2-1.3 7.2-4.8 7.2-9.4V6.2L12 3.2Z" fill="rgba(255,255,255,0.25)" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="m8.8 12.1 2.2 2.2 4.4-4.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>`,
-    vipCrown: `<svg viewBox="0 0 24 24" fill="none">
-      <path d="M7.5 6.8 9.2 4l2.8 2 2.8-2 1.7 2.8H7.5Z" fill="rgba(255,255,255,0.38)" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>
-      <circle cx="12" cy="11.2" r="3" fill="rgba(255,255,255,0.26)" stroke="#fff" stroke-width="1.65"/>
-      <path d="M5.2 20c.6-3 3.2-4.8 6.8-4.8s6.2 1.8 6.8 4.8" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
-    </svg>`,
-    dualNetwork: `<svg viewBox="0 0 24 24" fill="none">
-      <circle cx="8" cy="8.2" r="2.7" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.6"/>
-      <circle cx="16.5" cy="8.8" r="2.4" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="1.6"/>
-      <path d="M3.2 19c.3-2.7 2.2-4.5 4.8-4.5s4.5 1.8 4.8 4.5" stroke="#fff" stroke-width="1.65" stroke-linecap="round"/>
-      <path d="M14.5 14.8c2.6.1 4.6 1.6 5.2 4.2" stroke="#fff" stroke-width="1.65" stroke-linecap="round"/>
-      <path d="M11 6.5c1-.7 2.2-.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.5 2"/>
-    </svg>`,
-    fundFlow: `<svg viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="8.5" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 2.5"/>
-      <path d="M7 9.5h9.5l-2.5-2.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M17 14.5H7.5L10 17" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>`,
-    depositSpark: `<svg viewBox="0 0 24 24" fill="none">
-      <rect x="4.2" y="13.5" width="3.6" height="6" rx="1" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.4"/>
-      <rect x="10.2" y="10.5" width="3.6" height="9" rx="1" fill="rgba(255,255,255,0.34)" stroke="#fff" stroke-width="1.4"/>
-      <rect x="16.2" y="7.5" width="3.6" height="12" rx="1" fill="rgba(255,255,255,0.45)" stroke="#fff" stroke-width="1.4"/>
-      <path d="m4.5 9.2 4.8-3 4.2 1.8 5.5-4" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="19" cy="4" r="1.4" fill="#fff"/>
-    </svg>`,
-    loanTrend: `<svg viewBox="0 0 24 24" fill="none">
-      <path d="M4 19V5M4 19h16" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
-      <path d="M6.5 16.5 10.5 12l3 2.2 5.2-6.2V19H6.5v-2.5Z" fill="rgba(255,255,255,0.24)"/>
-      <path d="m6.5 16.5 4-4.5 3 2.2 5.2-6.2" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M15.5 8h3.3v3.3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>`
+    realtimeClock: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12.5" r="8.2" fill="rgba(255,255,255,0.24)" stroke="#fff" stroke-width="1.7"/><path d="M12 8.2V12.5L15 14.3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2.5h5M12 2.5v1.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+    bankGrowth: `<svg viewBox="0 0 24 24" fill="none"><path d="M3.5 9.2 12 4l8.5 5.2H3.5Z" fill="rgba(255,255,255,0.3)" stroke="#fff" stroke-width="1.65" stroke-linejoin="round"/><rect x="5.5" y="13.5" width="2.4" height="5.5" rx="0.8" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-width="1.3"/><rect x="10.8" y="11.5" width="2.4" height="7.5" rx="0.8" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-width="1.3"/><rect x="16.1" y="9.8" width="2.4" height="9.2" rx="0.8" fill="rgba(255,255,255,0.45)" stroke="#fff" stroke-width="1.3"/><path d="M3 20.5h18" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/></svg>`,
+    managerCoin: `<svg viewBox="0 0 24 24" fill="none"><circle cx="9.2" cy="7.8" r="3.2" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.65"/><path d="M3.5 19.2c0-3 2.5-5.2 5.7-5.2 1.2 0 2.3.3 3.2.9" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="17.2" cy="15.8" r="4.3" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.6"/><path d="M15.8 14.3 17.2 15.8l1.4-1.5M15.7 16.5h3M17.2 15.8v2.2" stroke="#fff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    currentWave: `<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6" width="17" height="12.5" rx="3" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="1.7"/><path d="M3.5 11.8c2.2-1.4 4.2-1.4 6.2 0s4 1.4 6.2 0c1.4-.9 2.9-1.2 4.6-.7" stroke="#fff" stroke-width="1.65" stroke-linecap="round"/><path d="M14.5 14.5h3.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="9" r="1" fill="#fff"/></svg>`,
+    managerBolt: `<svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="7.8" r="3.2" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.65"/><path d="M3.5 19.5c0-3 2.4-5.2 5.5-5.2 1.1 0 2.1.3 3 .8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M17.8 9.2 14 14.8h3.1l-.8 4.8 4.2-6h-3.1l.4-4.4Z" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-width="1.45" stroke-linejoin="round"/></svg>`,
+    shieldCheck: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2 4.8 6.2v5.4c0 4.6 3 8.1 7.2 9.4 4.2-1.3 7.2-4.8 7.2-9.4V6.2L12 3.2Z" fill="rgba(255,255,255,0.25)" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12.1 2.2 2.2 4.4-4.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    vipCrown: `<svg viewBox="0 0 24 24" fill="none"><path d="M7.5 6.8 9.2 4l2.8 2 2.8-2 1.7 2.8H7.5Z" fill="rgba(255,255,255,0.38)" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="11.2" r="3" fill="rgba(255,255,255,0.26)" stroke="#fff" stroke-width="1.65"/><path d="M5.2 20c.6-3 3.2-4.8 6.8-4.8s6.2 1.8 6.8 4.8" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+    dualNetwork: `<svg viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8.2" r="2.7" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.6"/><circle cx="16.5" cy="8.8" r="2.4" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="1.6"/><path d="M3.2 19c.3-2.7 2.2-4.5 4.8-4.5s4.5 1.8 4.8 4.5" stroke="#fff" stroke-width="1.65" stroke-linecap="round"/><path d="M14.5 14.8c2.6.1 4.6 1.6 5.2 4.2" stroke="#fff" stroke-width="1.65" stroke-linecap="round"/><path d="M11 6.5c1-.7 2.2-.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.5 2"/></svg>`,
+    fundFlow: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 2.5"/><path d="M7 9.5h9.5l-2.5-2.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 14.5H7.5L10 17" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    depositSpark: `<svg viewBox="0 0 24 24" fill="none"><rect x="4.2" y="13.5" width="3.6" height="6" rx="1" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.4"/><rect x="10.2" y="10.5" width="3.6" height="9" rx="1" fill="rgba(255,255,255,0.34)" stroke="#fff" stroke-width="1.4"/><rect x="16.2" y="7.5" width="3.6" height="12" rx="1" fill="rgba(255,255,255,0.45)" stroke="#fff" stroke-width="1.4"/><path d="m4.5 9.2 4.8-3 4.2 1.8 5.5-4" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="4" r="1.4" fill="#fff"/></svg>`,
+    loanTrend: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M6.5 16.5 10.5 12l3 2.2 5.2-6.2V19H6.5v-2.5Z" fill="rgba(255,255,255,0.24)"/><path d="m6.5 16.5 4-4.5 3 2.2 5.2-6.2" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 8h3.3v3.3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
   };
 
   const REPORT_GROUPS = [
@@ -3719,7 +3499,7 @@
   }
 
   /* ═══════════════════════════════════════════════
-     七、开门红全屏战报（2026马年 · 万马奔腾 · 机构赛马争先）
+     开门红全屏战报（2027 丁未羊年 · 三阳开泰 · 领羊争先）
      ═══════════════════════════════════════════════ */
   const KR_REPORTS = {
     deposit: { title: '开门红对公存款战报', unit: '亿元', cols: ['经营单位', '余额目标', '较目标', '日均目标', '较目标', '较基数', '目标进度'] },
@@ -3762,33 +3542,39 @@
     ]}
   ];
 
-  const GALLOPING_HORSE_ART = `<svg class="kr-hero-art" viewBox="0 0 220 120" fill="none" aria-hidden="true">
+  /* 2027 丁未羊年 · 三阳开泰红金矢量主视觉 */
+  const AUSPICIOUS_RAM_ART = `<svg class="kr-hero-art" viewBox="0 0 220 120" fill="none" aria-hidden="true">
     <defs>
-      <linearGradient id="horseGold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fff6cf" stop-opacity="0.95"/>
-        <stop offset="50%" stop-color="#ffd466" stop-opacity="0.85"/>
-        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.55"/>
+      <linearGradient id="ramGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.96"/>
+        <stop offset="55%" stop-color="#ffd466" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.58"/>
       </linearGradient>
-      <linearGradient id="horseSub" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffe799" stop-opacity="0.45"/>
-        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.12"/>
+      <linearGradient id="sunGlow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff3b8" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.15"/>
       </linearGradient>
     </defs>
-    <!-- 祥云与速度流线 -->
-    <path d="M18 98c24-8 52-10 86-4 32 6 62 4 98-8" stroke="#ffd86b" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round"/>
-    <path d="M36 108c30-6 64-6 104 0 26 4 48 2 68-4" stroke="#ffeaa8" stroke-width="1.2" stroke-opacity="0.32" stroke-linecap="round"/>
-    <path d="M26 48h34M16 62h42M32 76h28" stroke="#ffd86b" stroke-width="1.6" stroke-opacity="0.42" stroke-linecap="round" stroke-dasharray="10 6"/>
-    <!-- 后景随行奔马（万马奔腾意象） -->
-    <path d="M62 84c7-10 15-14 25-15l6-12-8-4c4-7 12-12 21-13l8-6 2 8c5 3 8 7 9 12l-7 4-4-2-5 10c5 5 9 11 10 18h-9c-1-5-4-9-8-12l-6 12h-9l5-13c-7 1-13 5-18 13h-11Z" fill="url(#horseSub)"/>
-    <!-- 主景昂首领跑骏马 -->
-    <path d="M108 94c10-14 21-20 34-21l9-17-11-6c6-10 17-17 29-18l11-9 3 11c6 4 11 10 12 17l-10 6-6-2-7 14c7 6 12 15 14 25h-12c-2-7-6-13-11-17l-9 17h-13l7-18c-9 1-17 7-25 18h-15Z" fill="url(#horseGold)"/>
-    <!-- 鎏金星芒 -->
-    <circle cx="145" cy="18" r="2.2" fill="#fff3b8"/>
-    <circle cx="198" cy="28" r="1.8" fill="#ffd86b"/>
-    <circle cx="92" cy="34" r="1.6" fill="#ffe799"/>
+    <!-- 三阳旭日（三阳开泰） -->
+    <circle cx="152" cy="46" r="24" fill="url(#sunGlow)"/>
+    <circle cx="114" cy="60" r="14" fill="url(#sunGlow)" opacity="0.65"/>
+    <circle cx="188" cy="62" r="13" fill="url(#sunGlow)" opacity="0.65"/>
+    <!-- 祥云波纹 -->
+    <path d="M22 96c24-10 54-12 88-4 32 7 62 4 96-9" stroke="#ffd86b" stroke-width="1.6" stroke-opacity="0.5" stroke-linecap="round"/>
+    <path d="M42 108c28-6 62-6 100 0 26 4 46 2 66-4" stroke="#ffeaa8" stroke-width="1.2" stroke-opacity="0.35" stroke-linecap="round"/>
+    <!-- 鎏金领头祥羊剪影 -->
+    <path d="M132 58c-8-4-13-11-11-18 2-6 9-9 15-6 4 2 6 7 3 11M172 58c8-4 13-11 11-18-2-6-9-9-15-6-4 2-6 7-3 11" stroke="url(#ramGold)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M136 56h32l-4 28c-1 6-6 10-12 10s-11-4-12-10l-4-28Z" fill="url(#ramGold)"/>
+    <circle cx="145" cy="69" r="2.2" fill="#8f101a"/>
+    <circle cx="159" cy="69" r="2.2" fill="#8f101a"/>
+    <path d="M148 80c2.5 2 5.5 2 8 0" stroke="#8f101a" stroke-width="2" stroke-linecap="round"/>
+    <!-- 星芒点缀 -->
+    <circle cx="152" cy="14" r="2.2" fill="#fff3b8"/>
+    <circle cx="198" cy="30" r="1.8" fill="#ffd86b"/>
+    <circle cx="96" cy="34" r="1.6" fill="#ffe799"/>
   </svg>`;
 
-  const MINI_HORSE_SVG = `<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M4 18c2-2.8 4.2-4 6.8-4.2l1.8-3.4-2.2-1.2c1.2-2 3.4-3.5 5.8-3.7l2.2-1.8.6 2.2c1.3.7 2.2 1.9 2.4 3.4l-2 1.2-1.1-.5-1.4 2.9c1.4 1.3 2.5 3 2.9 5h-2.5c-.4-1.4-1.2-2.6-2.3-3.4L13.2 18h-2.6l1.4-3.6c-1.8.2-3.4 1.3-5 3.6H4Z"/></svg>`;
+  const MINI_RAM_SVG = `<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><circle cx="12" cy="7" r="3"/><path d="M7 12c-2-.8-3.2-2.6-2.6-4.4.5-1.5 2-2.2 3.5-1.4M17 12c2-.8 3.2-2.6 2.6-4.4-.5-1.5-2-2.2-3.5-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 12h8l-1.2 7c-.3 1.4-1.4 2.2-2.8 2.2S9.5 20.4 9.2 19L8 12Z"/></svg>`;
 
   function initKrBranchOptions() {
     const sel = $('krBranchSelect');
@@ -3935,21 +3721,21 @@
 
       const bannerHtml = state.krBannerCollapsed
         ? `<div class="kr-hero-banner collapsed">
-            ${GALLOPING_HORSE_ART}
+            ${AUSPICIOUS_RAM_ART}
             <div class="kr-hero-row">
-              <div class="kr-hero-title">2026 丙午马年 · 万马奔腾开门红</div>
+              <div class="kr-hero-title">2027 丁未羊年 · 三阳开泰开门红</div>
               <button type="button" class="kr-hero-toggle" id="krBannerToggle">展开 ▾</button>
             </div>
           </div>`
         : `<div class="kr-hero-banner">
-            ${GALLOPING_HORSE_ART}
+            ${AUSPICIOUS_RAM_ART}
             <div class="kr-hero-row">
               <div>
-                <div class="kr-hero-kicker">丙午马年 · 2026 旺季战报</div>
-                <div class="kr-hero-title">万马奔腾 · 对公开门红</div>
-                <div class="kr-hero-sub">策马扬鞭 · 争先创优 · ${scopeName} 8 项核心指标</div>
+                <div class="kr-hero-kicker">丁未羊年 · 2027 旺季战报</div>
+                <div class="kr-hero-title">三阳开泰 · 对公开门红</div>
+                <div class="kr-hero-sub">领羊争先 · 喜迎新岁 · ${scopeName} 8 项核心指标</div>
                 <div class="kr-hero-tags">
-                  <span class="kr-hero-tag">全行赛马争先</span>
+                  <span class="kr-hero-tag">全行领羊争先</span>
                   <span class="kr-hero-tag">8 项核心指标</span>
                 </div>
               </div>
@@ -3970,7 +3756,7 @@
           <span class="kr-race-name">${item.name}</span>
           <div class="kr-race-track">
             <div class="kr-race-fill" style="width:${pct}%">
-              <span class="kr-race-horse" aria-hidden="true">${MINI_HORSE_SVG}</span>
+              <span class="kr-race-badge" aria-hidden="true">${MINI_RAM_SVG}</span>
             </div>
           </div>
           <span class="kr-race-val tabular">${item.txt}</span>
@@ -3986,7 +3772,7 @@
         <div class="kr-kpi-grid">${cards}</div>
         <div class="kr-race-card">
           <div class="kr-race-hd">
-            <div class="kr-race-title"><span>万马奔腾 · 机构赛马争先榜</span></div>
+            <div class="kr-race-title"><span>三阳开泰 · 机构领羊争先榜</span></div>
             <button type="button" class="kr-race-more" id="krRaceFullBtn" data-jump-kr="${activeRace.targetTab}">完整榜单 ›</button>
           </div>
           <div class="kr-race-chips">${raceChipsHtml}</div>
@@ -4031,8 +3817,8 @@
     const scopeHint = state.krBranch === 'all' ? '全部 14 家机构' : `已高亮：${state.krBranch}`;
     bodyEl.innerHTML = `
       <div class="kr-table-ribbon">
-        <span>2026 丙午马年 · 万马奔腾</span>
-        <span>策马争先 · 战况通报</span>
+        <span>2027 丁未羊年 · 三阳开泰</span>
+        <span>领羊争先 · 战况通报</span>
       </div>
       <div class="kr-title">${cfg.title}</div>
       <div class="kr-meta"><span>数据日期：${state.krDate}</span><span>${scopeHint} · 单位：${cfg.unit}</span></div>
@@ -4059,8 +3845,6 @@
   function openKr() {
     closeAllSheets();
     state.kr = 'kpi';
-    state.krDate = state.date;
-    state.krDateFactor = state.dateFactor;
     initKrBranchOptions();
     renderKr();
     $('kr').classList.add('show');
@@ -4072,9 +3856,6 @@
     lockBody(false);
   }
 
-  /* ═══════════════════════════════════════════════
-     八、纯 JS 底部导航状态切换（零 #hash 污染）
-     ═══════════════════════════════════════════════ */
   function applyVisibility() {
     const cfg = {
       comprehensive: { krEntry: 0, kpi: 0, structure: 0, cust: 0, chart: 0, rank: 0, report: 0, comprehensive: 1 },
@@ -4156,7 +3937,7 @@
     toast(`数据日期已切换为 ${v}`);
   }
 
-  /* ── 综合排名交互（含赛道筛选、总积分视图、规则说明与口径穿透） ── */
+  /* ── 综合排名交互 ── */
   const demoRankState = { entity: 'institution', track: 'all', mode: 'overall', point: 'points' };
   const TRACK_NAMES = { all: '全行机构', corp_branch: '对公支行', corp_dept: '对公营销部', retail_other: '零售及综合' };
   const DEMO_RANKS = {
@@ -4243,8 +4024,7 @@
       const compVal = Math.max(62, completion - idx * 1.6);
       const gapVal = unit === '户' ? (gap > 0 ? Math.max(1, Math.round(gap * factor)) : Math.min(-1, Math.round(gap * factor))) : Number((gap * factor).toFixed(2));
       return {
-        name,
-        caliber,
+        name, caliber,
         actual: fmtMetricVal(amount * factor, unit, true),
         completion: `${compVal.toFixed(1)}%`,
         compCls: compVal >= 100 ? 'up' : '',
@@ -4291,7 +4071,7 @@
         mgrItem('净增对公有效户（≥10万元）', '口径：存款日均 ≥ 10万元有效户及 ≥ 3000万元大客户加权计分', `${Math.max(1, 6 - idx)}户`, Math.max(65, 94 - idx * 2.1), -1, '户')
       ]},
       { group: POINT_LABELS.financing, score: row.financing, items: [
-        mgrItem('净增对公纯贷款日均', '口径：考核期末对公纯贷款日均较2025年末基数净增', `+${(53*factor).toFixed(1)}万元`, Math.max(65, 101 - idx * 2.6), +(1.2*factor).toFixed(1), '万元')
+        mgrItem('净增对公纯贷款日均', '口径：考核期末对公纯贷款日均较上年末基数净增', `+${(53*factor).toFixed(1)}万元`, Math.max(65, 101 - idx * 2.6), +(1.2*factor).toFixed(1), '万元')
       ]},
       { group: POINT_LABELS.achievement, score: row.achievement, items: [
         mgrItem('当季对公存款日均达标奖', '口径：当季对公存款日均达到阶段目标线获得达标积分', `${(1.16*factor).toFixed(2)}亿元`, Math.max(65, 116 - idx * 2.2), +(.16*factor).toFixed(2), '亿元')
@@ -4299,15 +4079,15 @@
     ];
     return [
       { group: '存款 KPI 考核', items: [
-        mgrItem('净增对公一般性存款日均增量', '口径：考核期末较2025年末对公一般性存款日均增量（万元）', `+${(86*factor).toFixed(1)}万元`, Math.max(65, 102 - idx * 2.3), +(1.8*factor).toFixed(1), '万元'),
-        mgrItem('净增对公活期存款日均增量', '口径：考核期末较2025年末对公活期存款日均增量（万元）', `+${(34*factor).toFixed(1)}万元`, Math.max(65, 96 - idx * 2.1), +(-.7*factor).toFixed(1), '万元')
+        mgrItem('净增对公一般性存款日均增量', '口径：考核期末较上年末对公一般性存款日均增量（万元）', `+${(86*factor).toFixed(1)}万元`, Math.max(65, 102 - idx * 2.3), +(1.8*factor).toFixed(1), '万元'),
+        mgrItem('净增对公活期存款日均增量', '口径：考核期末较上年末对公活期存款日均增量（万元）', `+${(34*factor).toFixed(1)}万元`, Math.max(65, 96 - idx * 2.1), +(-.7*factor).toFixed(1), '万元')
       ]},
       { group: '客户 KPI 考核', items: [
         mgrItem('新开发客户 & 基础客户（≥1万元）', '口径：存款非零日均新开户及日均 ≥ 1万元基础客户增量', `${Math.max(1, 9 - idx)}户`, Math.max(65, 108 - idx * 2.4), Math.max(0, 2 - idx), '户'),
         mgrItem('净增对公有效户（≥10万元）', '口径：存款日均 ≥ 10万元对公有效户净增户数', `${Math.max(1, 6 - idx)}户`, Math.max(65, 94 - idx * 2.1), -1, '户')
       ]},
       { group: '融资 KPI 考核', items: [
-        mgrItem('对公贷款余额增量', '口径：考核期末较2025年末对公贷款余额增量（万元）', `+${(53*factor).toFixed(1)}万元`, Math.max(65, 101 - idx * 2.6), +(1.2*factor).toFixed(1), '万元')
+        mgrItem('对公贷款余额增量', '口径：考核期末较上年末对公贷款余额增量（万元）', `+${(53*factor).toFixed(1)}万元`, Math.max(65, 101 - idx * 2.6), +(1.2*factor).toFixed(1), '万元')
       ]}
     ];
   }
@@ -4358,6 +4138,7 @@
     $('ruleSheet').setAttribute('aria-hidden','true');
     lockBody(false);
   }
+
   $('demoEntitySeg').addEventListener('click', e => { const b=e.target.closest('[data-entity]'); if(!b)return; demoRankState.entity=b.dataset.entity; demoRankState.mode=b.dataset.entity==='institution'?'overall':'points'; renderDemoRank(); });
   $('demoTrackSeg').addEventListener('click', e => { const b=e.target.closest('[data-track]'); if(!b)return; demoRankState.track=b.dataset.track; renderDemoRank(); });
   $('demoMetricSeg').addEventListener('click', e => { const b=e.target.closest('[data-mode]'); if(!b)return; demoRankState.mode=b.dataset.mode; renderDemoRank(); });
@@ -4375,34 +4156,13 @@
   $('ruleClose').addEventListener('click', closeRuleSheet);
   $('ruleBackdrop').addEventListener('click', closeRuleSheet);
 
-  /* ── 事件绑定 ── */
   $('topTabs').addEventListener('click', (e) => {
     const b = e.target.closest('.top-tab');
     if (b) setTab(b.dataset.tab);
   });
-
   $('datePicker').addEventListener('change', (e) => setDate(e.target.value));
-
-  $('seg').addEventListener('click', (e) => {
-    const b = e.target.closest('.seg-btn');
-    if (!b) return;
-    state.dim = b.dataset.dim;
-    renderRank();
-  });
-
-  $('sortChips').addEventListener('click', (e) => {
-    const b = e.target.closest('.sort-chip');
-    if (!b) return;
-    state.sort = b.dataset.sort;
-    renderRank();
-  });
-
-  document.querySelector('.rtable thead').addEventListener('click', (e) => {
-    const th = e.target.closest('th.sortable');
-    if (!th) return;
-    state.sort = th.dataset.sort;
-    renderRank();
-  });
+  $('seg').addEventListener('click', (e) => { const b = e.target.closest('.seg-btn'); if (!b) return; state.dim = b.dataset.dim; renderRank(); });
+  $('sortChips').addEventListener('click', (e) => { const b = e.target.closest('.sort-chip'); if (!b) return; state.sort = b.dataset.sort; renderRank(); });
 
   document.addEventListener('click', () => {
     if (state.activeChartIdx !== -1) {
@@ -4413,12 +4173,7 @@
   });
 
   $('drillAll').addEventListener('click', openDrillAll);
-  $('sheetBack').addEventListener('click', () => {
-    if (drillStack.length > 1) {
-      drillStack.pop();
-      renderDrill();
-    }
-  });
+  $('sheetBack').addEventListener('click', () => { if (drillStack.length > 1) { drillStack.pop(); renderDrill(); } });
   $('sheetClose').addEventListener('click', closeAllSheets);
   $('repClose').addEventListener('click', closeAllSheets);
   $('backdrop').addEventListener('click', closeAllSheets);
@@ -4444,7 +4199,7 @@
     const v = e.target.value;
     if (!v) return;
     state.krDate = v;
-    const base = new Date('2026-12-02');
+    const base = new Date('2027-01-15');
     const d = new Date(v);
     if (!isNaN(d.getTime())) {
       const months = (base.getFullYear() - d.getFullYear()) * 12 + (base.getMonth() - d.getMonth());
@@ -4489,7 +4244,6 @@
   bindCustomSheetSwipe($('metricDetail'), $('metricDetailDrag'), closeMetricDetail);
   bindCustomSheetSwipe($('ruleSheet'), $('ruleDrag'), closeRuleSheet);
 
-  /* ── 初始化渲染 ── */
   renderReports();
   renderDemoRank();
   applyVisibility();
