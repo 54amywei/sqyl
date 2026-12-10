@@ -612,6 +612,48 @@
   .kpi-card.on .cust-bar { background: rgba(255, 255, 255, 0.25); }
   .kpi-card.on .cust-bar i { background: #ffffff; }
 
+  .kpi-card.is-full {
+    grid-column: 1 / -1;
+    width: 100%;
+    align-items: stretch;
+    container-type: inline-size;
+    min-height: auto;
+    padding: 12px 13px 11px;
+  }
+
+  .kpi-main {
+    width: 100%;
+  }
+
+  .kpi-goal {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .kpi-card.on .kpi-goal {
+    color: rgba(235, 243, 255, 0.85);
+  }
+
+  @container (min-width: 280px) {
+    .kpi-card.is-full .kpi-main {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+      margin: 6px 0 2px;
+    }
+
+    .kpi-card.is-full .kpi-val {
+      margin: 0;
+    }
+
+    .kpi-card.is-full .comps {
+      gap: 5px 10px;
+    }
+  }
+
   /* 全宽实时存款动态横幅卡 */
   .rt-banner {
     grid-column: 1 / -1;
@@ -2779,6 +2821,10 @@
     baseCust: {
       name: '对公基础客户', unit: '户', base: 5732, tab: ['customer'], goal: 8000,
       comps: [['比上日', 21, '0.37%'], ['比上月', 143, '2.56%'], ['比上季', 526, '10.10%'], ['比上年', -68, '-1.17%']]
+    },
+    stdCust: {
+      name: '对公标准户', unit: '户', base: 4120, tab: ['customer'], goal: 5500,
+      comps: [['比上日', 16, '0.39%'], ['比上月', 112, '2.79%'], ['比上季', 394, '10.57%'], ['比上年', 128, '3.21%']]
     }
   };
 
@@ -2945,14 +2991,17 @@
 
   function renderCust() {
     const keys = KEYS.filter((k) => k.includes('Cust'));
-    $('custGrid').innerHTML = keys.map((k) => {
+    $('custGrid').innerHTML = keys.map((k, idx) => {
       const m = M[k];
       const on = state.metric === k;
+      const isFull = keys.length % 2 === 1 && idx === keys.length - 1;
       const pct = Math.min(100, Math.round((metricValue(k) / m.goal) * 100));
-      return `<button type="button" class="kpi-card ${on ? 'on' : ''}" data-metric="${k}">
-        <div class="kpi-top"><span>${m.name}</span></div>
-        <div class="kpi-val tabular">${fmt(metricValue(k), m)}<em>户</em></div>
-        <div class="comps">${compHTML(m.comps)}</div>
+      return `<button type="button" class="kpi-card ${on ? 'on' : ''}${isFull ? ' is-full' : ''}" data-metric="${k}" aria-pressed="${on ? 'true' : 'false'}">
+        <div class="kpi-top"><span>${m.name}</span>${isFull ? `<span class="kpi-goal tabular">目标 ${m.goal.toLocaleString('zh-CN')} 户 · 达成 ${pct}%</span>` : ''}</div>
+        <div class="kpi-main">
+          <div class="kpi-val tabular">${fmt(metricValue(k), m)}<em>户</em></div>
+          <div class="comps">${compHTML(m.comps)}</div>
+        </div>
         <div class="cust-bar"><i style="width:${pct}%"></i></div>
       </button>`;
     }).join('');
